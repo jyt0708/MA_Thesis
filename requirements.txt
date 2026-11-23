@@ -4,3 +4,6 @@ scikit-learn
 pm4py
 transformers 
 huggingface_hub
+PyYAML
+pydantic>=2
+tqdm

@@ -65,3 +65,4 @@ node_modules/
 .idea/
 .vscode/
 sap-rpt-1-oss/
+src/tests

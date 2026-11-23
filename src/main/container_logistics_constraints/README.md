@@ -2,7 +2,7 @@
 
 [generate_o2o_constraints.py](generate_o2o_constraints.py) generates one YAML file of object-to-object (O2O) cardinality constraints for each Container Logistics OCEL 2.0 log. The constraints describe the minimum and maximum relationship counts observed in that log.
 
-These bounds are empirical: they describe the reference data, rather than establishing universal logistics business requirements. Generate them from reference logs **before deleting or masking relationships**.
+By default, these bounds are empirical: they describe the reference data rather than establishing universal business requirements. The optional `--domain logistics` mode applies minimum outgoing cardinality `1` for the `CR contains HU`, `CR for TD`, `TD for CO`, and `TR loads CR` qualifiers, overriding the observed minimum for those rules. Generate them from reference logs **before deleting or masking relationships**.
 
 ## How constraints are generated
 
@@ -10,7 +10,7 @@ These bounds are empirical: they describe the reference data, rather than establ
 2. **Read explicit O2O relationships.** For each object, the script reads its `relationships` list. The containing object is the source, `objectId` identifies the target, and `qualifier` identifies the relationship's meaning. An absent `relationships` field is treated as an empty list.
 3. **Group relationships.** Each distinct `(source_type, qualifier, target_type)` combination defines one rule. Direction and exact qualifier spelling are preserved. 
 4. **Count relationship rows.** Within each group, every usable relationship increments the source object's outgoing count and the target object's incoming count.
-5. **Compute bounds.** The script takes the minimum and maximum counts across all objects of the relevant type.
+5. **Compute bounds.** By default, the script takes the minimum and maximum counts across all objects of the relevant type. With `--domain logistics`, the outgoing minimum is instead fixed at `1` for the four logistics qualifiers described above.
 6. **Write YAML.** Rules are sorted by `(source_type, qualifier, target_type)` and written as a top-level YAML list compatible with DVIDEO's `load_cardinality_constraints`.
 
 Incoming counts describe the same directed relationships viewed from their targets; they do not represent reverse edges.
@@ -49,6 +49,18 @@ The generated rule is:
 - Duplicate `(source ID, qualifier, target ID)` rows are reported in `duplicate_relations` and **still counted**. Bounds therefore measure relationship rows, not distinct connected objects.
 - Invalid object or relationship structures raise validation errors.
 
+
+## Assumptions about object relationships
+
+- CR contains HU: each Container must relate to at least one Handling Unit
+- CR for TD: each Container must relate to at least one Transport Document.
+- TD for CO: each Customer Order must relate to at least one Transport Document.
+- TR loads CR: each Truck must relate to at least one Container.
+- Regular VH for TD (standard, normal assignment): a Transport Document might be cancelled.
+- Ersatz VH for TD (substitute or replacement): This relation only exists when a planned vehicle fails and a replacement is needed.
+- High-Prio VH for TD (a high-priority vehicle was assigned): it is logically impossible for every transport document to require a high-priority vehicle.
+
+
 ## Running the generator
 
 The script requires Python 3.10 or newer and PyYAML. 
@@ -71,10 +83,17 @@ To replace existing output files:
 python container_logistics_constraints/generate_o2o_constraints.py --overwrite
 ```
 
+To apply the logistics minimum outgoing cardinalities:
+
+```powershell
+python container_logistics_constraints/generate_o2o_constraints.py --domain logistics
+```
+
 | Option | Default | Behavior |
 |---|---|---|
 | `--input-dir` | Current working directory | Directory containing reference logs |
 | `--output-dir` | `<input-dir>/container_logistics_constraints` | Directory for generated YAML files |
+| `--domain` | Empirical | Set to `logistics` to require `min_outgoing: 1` for the four listed qualifiers |
 | `--overwrite` | Disabled | Replace existing YAML files instead of skipping them |
 
 The input directory is searched directly, without recursion, for filenames matching `ContainerLogistics_<number>.json` or `ContainerLogistics_<number>.jsonocel`. Logs are processed in numeric order. Multiple files with the same numeric identifier cause an error.
@@ -91,4 +110,3 @@ The output includes comments identifying the reference filename, explaining the 
 ## Note
 
 **Use the original reference log before masking relations.** 
-

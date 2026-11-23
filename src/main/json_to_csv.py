@@ -798,11 +798,11 @@ if __name__ == "__main__":
     LOGISTICS_DIR = PROJECT_ROOT / "Logistics"
     MANUFACTURING_DIR = PROJECT_ROOT / "Manufacturing"
     
-    input_prefix = LOGISTICS_DIR / "ContainerLogistics" # "Logistics/ContainerLogistics" 
-    output_dir = "container_logistics_tabular_o2o_masked" # "container_logistics_tabular_o2o_masked" # "container_logistics_tabular" # "Manufacturing/manufact_tabular"
+    input_prefix = MANUFACTURING_DIR / "log" # Logistics: "ContainerLogistics"  Manufacturing: "log" 
+    output_dir = MANUFACTURING_DIR / "manufact_tabular" # "container_logistics_tabular_o2o_masked" # "container_logistics_tabular" # "Manufacturing/manufact_tabular"
 
-    for suffix in range(2, 17):
-        json_path = Path(f"masked_o2o_relations_logistics/{input_prefix}_{suffix}_masked.jsonocel")   # masked_o2o_relations_logistics/{input_prefix}_{suffix}_masked.jsonocel
+    for suffix in range(2, 3):
+        json_path = Path(f"{input_prefix}_{suffix}.jsonocel")   # masked_o2o_relations_logistics/{input_prefix}_{suffix}_masked.jsonocel
 
         if not json_path.exists():
             print(f"Skipping missing file: {json_path}")
