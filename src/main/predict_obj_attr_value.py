@@ -10,6 +10,12 @@ The scripts use:
     max_context_size = 8192
     bagging = 8
 
+Departure Date MAE and RMSE is reported in hours.
+Other numeric attributes retain their original units.
+Rows containing e/E followed by a character other than '-' in a configured
+numeric regression attribute are excluded before all experiments. Date and
+classification targets are exempt. Source CSV files are not modified.
+
 """
 
 from pathlib import Path
@@ -31,7 +37,10 @@ from sklearn.metrics import (
     r2_score,
 )
 
-from sap_rpt_oss import SAP_RPT_OSS_Classifier, SAP_RPT_OSS_Regressor
+try:
+    from .model_api import create_model
+except ImportError:
+    from model_api import create_model
 
 
 # ============================================================
@@ -41,8 +50,8 @@ from sap_rpt_oss import SAP_RPT_OSS_Classifier, SAP_RPT_OSS_Regressor
 ROOT = Path(__file__).resolve().parents[2]
 LOGISTICS_DIR = ROOT / "Logistics"
 MANUFACTURING_DIR = ROOT / "Manufacturing"
-INPUT_DIR = LOGISTICS_DIR / "container_logistics_tabular_new"
-INPUT_PATTERNS = ("object_level.csv", "object_level_*.csv")
+INPUT_DIR = LOGISTICS_DIR / "container_logistics_tabular"
+INPUT_PATTERNS = ("object_level_*.csv", )
 
 # OUTPUT_DIR = MANUFACTURING_DIR / "results_object_attribute_values"
 OUTPUT_DIR = LOGISTICS_DIR / "results_object_attribute_values"
@@ -50,8 +59,8 @@ OUTPUT_DIR = LOGISTICS_DIR / "results_object_attribute_values"
 MISSING_RATE = 0.10
 SEEDS = [42, 43, 44]
 
-MAX_CONTEXT_SIZE = 8192
-BAGGING = 8
+MAX_CONTEXT_SIZE = 2048
+BAGGING = 1
 
 TARGET_TYPES = {
     "obj_attr__Amount of Containers": "regression",
@@ -71,18 +80,50 @@ DROP_FEATURE_COLUMNS = ["object_id"]
 # ============================================================
 
 def read_csv_auto(path):
-    return pd.read_csv(path, sep=None, engine="python")
+    # Preserve exponent spelling until validation (1e+05 must not become 100000).
+    numeric_types = {
+        target: str for target, task_type in TARGET_TYPES.items()
+        if task_type == "regression" and target != "obj_attr__Departure Date"
+    }
+    return pd.read_csv(path, sep=None, engine="python", dtype=numeric_types)
+
+
+def filter_regression_rows(df, file_name):
+    """Drop whole rows matching the exponent rule in any numeric target."""
+    invalid_rows = pd.Series(False, index=df.index)
+    counts = {}
+    numeric_targets = [
+        target for target, task_type in TARGET_TYPES.items()
+        if task_type == "regression"
+        and target != "obj_attr__Departure Date"
+        and target in df.columns
+    ]
+    for target in numeric_targets:
+        invalid = df[target].astype("string").str.contains(r"[eE][^-]", na=False)
+        invalid_rows |= invalid
+        if invalid.any():
+            counts[target] = int(invalid.sum())
+
+    filtered = df.loc[~invalid_rows].copy().reset_index(drop=True)
+    print(
+        f"{file_name}: excluded {int(invalid_rows.sum())} rows with "
+        f"disallowed exponent notation; matches per column: {counts}"
+    )
+    # Restore numeric feature types after checking the original CSV spelling.
+    for target in numeric_targets:
+        filtered[target] = pd.to_numeric(filtered[target], errors="raise")
+    return filtered
 
 
 def numeric_regression_target(values, target):
     if target == "obj_attr__Departure Date":
         datetimes = pd.to_datetime(
             values,
-            dayfirst=True,
+            format="%Y-%m-%d %H:%M:%S",
             errors="raise",
         )
-        # Express dates as days since 2013-01-01 so regression metrics remain
-        # interpretable in days rather than nanoseconds.
+        # Express dates as days since 2013-01-01; MAE is converted to hours
+        # after evaluation, while RMSE remains in days.
         return (
             datetimes - pd.Timestamp("2013-01-01")
         ).dt.total_seconds() / 86_400
@@ -175,13 +216,8 @@ def classification_metrics(y_true, y_pred):
 
 
 def make_model(task_type):
-    if task_type == "regression":
-        return SAP_RPT_OSS_Regressor(
-            max_context_size=MAX_CONTEXT_SIZE,
-            bagging=BAGGING,
-        )
-
-    return SAP_RPT_OSS_Classifier(
+    return create_model(
+        task_type,
         max_context_size=MAX_CONTEXT_SIZE,
         bagging=BAGGING,
     )
@@ -289,6 +325,9 @@ def run_one(df, file_name, target, seed):
         if task_type == "regression"
         else classification_metrics(y_true, y_pred)
     )
+    if target == "obj_attr__Departure Date":
+        metrics["MAE"] *= 24  # Convert the absolute error from days to hours.
+        metrics["RMSE"] *= 24
 
     return {
         "file": file_name,
@@ -389,6 +428,7 @@ def main():
                 f"{sorted(unconfigured_targets)}"
             )
 
+        df = filter_regression_rows(df, file_path.name)
         print("Targets:", targets)
 
         for target in targets:
@@ -411,7 +451,7 @@ def main():
 
     result_df, per_file, overall = save_results(results)
 
-    print("\n=== Per-run metrics ===")
+    print("\n=== Per-run metrics (Departure Date: MAE and RMSE in hours) ===")
     print(result_df.to_string(index=False))
 
     print("\n=== Per-file mean over 3 seeds ===")

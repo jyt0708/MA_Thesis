@@ -38,6 +38,12 @@ from sklearn.metrics import (
 )
 
 
+try:
+    from .model_api import create_model
+except ImportError:
+    from model_api import create_model
+
+
 DEFAULT_SEEDS = (42, 43, 44)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -342,14 +348,6 @@ def aggregate_results(per_run: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
 
 
 def main() -> None:
-    try:
-        from sap_rpt_oss import SAP_RPT_OSS_Classifier
-    except ImportError as exc:
-        raise SystemExit(
-            "sap_rpt_oss is not installed. Install the SAP RPT repository in your "
-            "environment before running this script."
-        ) from exc
-
     input_dir = INPUT_DIR.expanduser().resolve()
     output_dir = OUTPUT_DIR.expanduser().resolve()
     if not input_dir.is_dir():
@@ -457,10 +455,17 @@ def main() -> None:
                     f"masked/query={len(query_indices)}"
                 )
 
-                classifier = SAP_RPT_OSS_Classifier(
-                    max_context_size=MAX_CONTEXT_SIZE,
-                    bagging=BAGGING,
-                )
+                try:
+                    classifier = create_model(
+                        "classification",
+                        max_context_size=MAX_CONTEXT_SIZE,
+                        bagging=BAGGING,
+                    )
+                except ImportError as exc:
+                    raise SystemExit(
+                        "The configured model backend requires dependencies that "
+                        "are not installed. Install them before running this script."
+                    ) from exc
                 classifier.fit(X_context, y_context)
 
                 raw_predictions = classifier.predict(X_query)

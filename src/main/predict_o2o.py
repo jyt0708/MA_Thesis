@@ -9,25 +9,13 @@ Given a source object and remaining NON-TARGET-DERIVED context,
 predict which target object should be connected to it.
 
 Input files:
-    container_logistics_tabular/e2o_level_*.csv
-
-Expected columns:
-    source_object_id
-    source_object_type
-    target_object_id
-    target_object_type
-    o2o_qualifier
-    source_event_count
-    target_event_count
-    shared_event_count
-    source_o2o_degree
-    target_o2o_degree
+    container_logistics_tabular/o2o_level_*.csv
 
 Experiment:
     - target = target_object_id
     - 10% missingness
     - seeds = [42, 43, 44]
-    - SAP_RPT_OSS_Classifier
+    - classifier from model_api.create_model
     - metrics:
         Accuracy
         Macro Precision / Recall / F1
@@ -86,7 +74,10 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-from sap_rpt_oss import SAP_RPT_OSS_Classifier
+if __package__:
+    from .model_api import create_model
+else:
+    from model_api import create_model
 
 
 # ============================================================
@@ -94,13 +85,13 @@ from sap_rpt_oss import SAP_RPT_OSS_Classifier
 # ============================================================
 
 FILES = [
-    # "Manufacturing/manufact_tabular/o2o_level.csv" 
-    "container_logistics_tabular/o2o_level.csv",
+    "Manufacturing/manufact_tabular/o2o_level.csv" 
+    # "container_logistics_tabular/o2o_level.csv",
 ]
 
-INPUT_GLOB = "container_logistics_tabular/o2o_level_*.csv" # "Manufacturing/manufact_tabular/o2o_level_*.csv"
+INPUT_GLOB = "Manufacturing/manufact_tabular/o2o_level_*.csv" # "container_logistics_tabular/o2o_level_*.csv" # "Manufacturing/manufact_tabular/o2o_level_*.csv"
 
-OUTPUT_DIR = Path("results_o2o") # Path("Manufacturing/results_o2o")
+OUTPUT_DIR = Path("Manufacturing/results_o2o") # Path("results_o2o") # Path("Manufacturing/results_o2o")
 
 TARGET = "target_object_id"
 
@@ -108,8 +99,8 @@ MISSING_RATE = 0.10
 SEEDS = [42, 43, 44]
 
 
-MAX_CONTEXT_SIZE = 8192
-BAGGING = 8
+MAX_CONTEXT_SIZE = 2048
+BAGGING = 1
 
 
 # ============================================================
@@ -491,7 +482,8 @@ def run_one(
     # SAP RPT
     # --------------------------------------------------------
 
-    model = SAP_RPT_OSS_Classifier(
+    model = create_model(
+        "classification",
         max_context_size=MAX_CONTEXT_SIZE,
         bagging=BAGGING,
     )

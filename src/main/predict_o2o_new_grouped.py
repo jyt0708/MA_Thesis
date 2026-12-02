@@ -32,8 +32,10 @@ import numpy as np
 
 if __package__:
     from . import predict_o2o_new as base
+    from .model_api import create_model
 else:
     import predict_o2o_new as base
+    from model_api import create_model
 
 
 # The OSS cross-entropy tokenizer retains QUANTILE_DIMENSION (64) minus 2 IDs.
@@ -244,11 +246,13 @@ def main(argv: list[str] | None = None) -> int:
                 "dvideo_source_rule_groups": len(prepared.records), "ready_groups": len(ready),
             }
             if ready and not args.prepare_only and model is None:
-                from sap_rpt_oss import SAP_RPT_OSS_Classifier
-                model = SAP_RPT_OSS_Classifier(max_context_size=args.max_context_size,
-                                             bagging=args.bagging, test_chunk_size=args.query_batch_size)
-                model.seed = args.seed
-                model.tokenizer.random_seed = args.seed
+                model = create_model(
+                    "classification",
+                    max_context_size=args.max_context_size,
+                    bagging=args.bagging,
+                    test_chunk_size=args.query_batch_size,
+                    seed=args.seed,
+                )
             summary.update(predict(prepared, model, args.max_context_size, args.seed,
                                    args.max_classes_per_group, prepare_only=args.prepare_only))
 

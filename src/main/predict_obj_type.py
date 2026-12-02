@@ -28,7 +28,10 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-from sap_rpt_oss import SAP_RPT_OSS_Classifier
+try:
+    from .model_api import create_model
+except ImportError:
+    from model_api import create_model
 
 
 # ============================================================
@@ -237,7 +240,8 @@ def run_one(df, file_name, seed):
         query_idx
     ].copy()
 
-    model = SAP_RPT_OSS_Classifier(
+    model = create_model(
+        "classification",
         max_context_size=MAX_CONTEXT_SIZE,
         bagging=BAGGING,
     )

@@ -33,7 +33,10 @@ from sklearn.metrics import (
     r2_score,
 )
 
-from sap_rpt_oss import SAP_RPT_OSS_Classifier, SAP_RPT_OSS_Regressor
+try:
+    from .model_api import create_model
+except ImportError:
+    from model_api import create_model
 
 
 # ---------------------------------------------------------------------------
@@ -333,24 +336,6 @@ def regression_metrics(y_true: pd.Series, y_pred: np.ndarray) -> dict[str, float
     }
 
 
-def _query_for_single_row(X: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
-    if len(X) != 1:
-        return X, False
-    return pd.concat([X, X], ignore_index=True), True
-
-
-def predict_safe(model: object, X: pd.DataFrame) -> np.ndarray:
-    query, duplicated = _query_for_single_row(X)
-    prediction = np.asarray(model.predict(query))
-    return prediction[:1] if duplicated else prediction
-
-
-def predict_proba_safe(model: object, X: pd.DataFrame) -> np.ndarray:
-    query, duplicated = _query_for_single_row(X)
-    probabilities = np.asarray(model.predict_proba(query))
-    return probabilities[:1] if duplicated else probabilities
-
-
 def top_k_classes(probabilities: np.ndarray, classes: np.ndarray, k: int) -> np.ndarray:
     k = min(k, probabilities.shape[1])
     indices = np.argpartition(probabilities, -k, axis=1)[:, -k:]
@@ -413,7 +398,8 @@ def run_target(
         if y_context.nunique() < 2:
             skip("context has fewer than 2 classes")
             return None
-        model = SAP_RPT_OSS_Classifier(
+        model = create_model(
+            "classification",
             max_context_size=MAX_CONTEXT_SIZE, bagging=BAGGING
         )
     else:
@@ -427,12 +413,13 @@ def run_target(
         if len(y_context) < 2 or len(y_true) == 0:
             skip("insufficient numeric/date rows after conversion")
             return None
-        model = SAP_RPT_OSS_Regressor(
+        model = create_model(
+            "regression",
             max_context_size=MAX_CONTEXT_SIZE, bagging=BAGGING
         )
 
     model.fit(X_context, y_context)
-    y_pred = predict_safe(model, X_query)
+    y_pred = model.predict(X_query)
     prediction_rows = pd.DataFrame({
         "object_file": file_name,
         "e2o_file": e2o_file_name,
@@ -450,7 +437,7 @@ def run_target(
         unseen = ~y_true.isin(set(y_context))
         extra["n_query_unseen_classes"] = int(unseen.sum())
         extra["query_unseen_class_rate"] = float(unseen.mean())
-        probabilities = predict_proba_safe(model, X_query)
+        probabilities = model.predict_proba(X_query)
         top5 = top_k_classes(probabilities, model.classes_, 5)
         truth_array = y_true.to_numpy(dtype=str)
         metrics["Hits_at_3"] = float(np.mean([

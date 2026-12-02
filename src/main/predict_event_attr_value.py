@@ -9,6 +9,9 @@ excluded from evaluation. Inputs are event-level CSVs from json_to_csv.py.
 SAP RPT and Hugging Face authentication are required for model inference, as in
 predict_obj_attr_value.py. Numeric attributes use regression; other attributes
 use classification. Add date attributes to DATE_TARGETS to regress in days.
+Constant context targets use their sole observed value without model inference.
+Results are grouped by prediction method; R2 is undefined (NaN) for constant
+evaluation targets or fewer than two evaluation rows.
 """
 
 from pathlib import Path
@@ -24,6 +27,11 @@ from sklearn.metrics import (
     r2_score,
 )
 
+if __package__:
+    from .model_api import create_model
+else:
+    from model_api import create_model
+
 
 # ============================================================
 # CONFIG
@@ -32,7 +40,7 @@ from sklearn.metrics import (
 ROOT = Path(__file__).resolve().parents[2]
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 INPUT_DIR = MANUFACTURING_DIR / "manufact_tabular"
-INPUT_PATTERNS = ("event_level.csv", "event_level_*.csv")
+INPUT_PATTERNS = ("event_level_*.csv",)  
 OUTPUT_DIR = MANUFACTURING_DIR / "results_event_attribute_values"
 
 MISSING_RATE = 0.10
@@ -121,14 +129,11 @@ def prepare_features(df, target):
 
 
 def make_model(task_type):
-    # Load the checkpoint dependency only when an experiment needs inference.
-    from sap_rpt_oss import SAP_RPT_OSS_Classifier, SAP_RPT_OSS_Regressor
-
-    model_class = (
-        SAP_RPT_OSS_Regressor if task_type == "regression"
-        else SAP_RPT_OSS_Classifier
+    return create_model(
+        task_type,
+        max_context_size=MAX_CONTEXT_SIZE,
+        bagging=BAGGING,
     )
-    return model_class(max_context_size=MAX_CONTEXT_SIZE, bagging=BAGGING)
 
 
 def regression_metrics(y_true, y_pred):
@@ -138,7 +143,10 @@ def regression_metrics(y_true, y_pred):
     return {
         "RMSE": np.sqrt(mean_squared_error(y_true, y_pred)),
         "MAE": mean_absolute_error(y_true, y_pred),
-        "R2": r2_score(y_true, y_pred) if len(y_true) >= 2 else np.nan,
+        "R2": (
+            r2_score(y_true, y_pred)
+            if len(y_true) >= 2 and np.unique(y_true).size > 1 else np.nan
+        ),
         "MAPE_percent": (
             np.mean(np.abs((y_true[nonzero] - y_pred[nonzero]) / y_true[nonzero]))
             * 100 if nonzero.any() else np.nan
@@ -183,22 +191,19 @@ def run_one(df, file_name, target, seed):
     else:
         y_context = values.iloc[context_idx].astype(str)
         y_true = values.iloc[query_idx].astype(str)
-        if y_context.nunique() < 2:
-            warnings.warn(
-                f"{file_name} / {target} / seed {seed}: "
-                "classification context has <2 classes; skipped."
-            )
-            return None
 
-    features = prepare_features(df, target)
-    X_context = features.iloc[context_idx].copy()
-    X_query = features.iloc[query_idx].copy()
-    model = make_model(task_type)
-    model.fit(X_context, y_context)
-    # SAP RPT can fail on scalar output for one-row queries; duplicate the row
-    # for inference and retain only its first prediction.
-    query = pd.concat([X_query, X_query], ignore_index=True) if n_mask == 1 else X_query
-    y_pred = np.asarray(model.predict(query)).reshape(-1)[:n_mask]
+    # Select the predictor using context only, never the held-out target values.
+    if y_context.nunique() == 1:
+        method = "constant"
+        y_pred = np.repeat(y_context.iloc[0], len(y_true))
+    else:
+        method = "sap_rpt"
+        features = prepare_features(df, target)
+        X_context = features.iloc[context_idx].copy()
+        X_query = features.iloc[query_idx].copy()
+        model = make_model(task_type)
+        model.fit(X_context, y_context)
+        y_pred = model.predict(X_query)
     metrics = (
         regression_metrics(y_true, y_pred) if task_type == "regression"
         else classification_metrics(y_true, y_pred)
@@ -207,6 +212,7 @@ def run_one(df, file_name, target, seed):
         "file": file_name,
         "target": target,
         "task_type": task_type,
+        "method": method,
         "seed": seed,
         "missing_rate": MISSING_RATE,
         "n_eligible": len(eligible),
@@ -221,18 +227,20 @@ def save_results(results):
     result_df.to_csv(OUTPUT_DIR / "per_run_metrics.csv", index=False)
     id_cols = {
         "file", "target", "task_type", "seed", "missing_rate", "n_eligible", "n_masked",
+        "method",
     }
     metric_cols = [
         column for column in result_df.columns
         if column not in id_cols and pd.api.types.is_numeric_dtype(result_df[column])
     ]
-    # Average seeds within each file, then compute mean and SD across files.
+    # Average seeds within each file and method, then compute SD across files.
+    # Keep deterministic imputations separate from learned predictions.
     per_file = result_df.groupby(
-        ["file", "target", "task_type"], dropna=False,
+        ["file", "target", "task_type", "method"], dropna=False,
     )[metric_cols].mean().reset_index()
     per_file.to_csv(OUTPUT_DIR / "per_file_mean_metrics.csv", index=False)
     overall = per_file.groupby(
-        ["target", "task_type"], dropna=False,
+        ["target", "task_type", "method"], dropna=False,
     )[metric_cols].agg(["mean", "std"])
     overall.to_csv(OUTPUT_DIR / "overall_mean_std_across_files.csv")
     return result_df, per_file, overall

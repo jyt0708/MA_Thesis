@@ -6,41 +6,17 @@ This variant reuses the experiment implementation in
 
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-import predict_obj_attr_value as base
+try:
+    from . import predict_obj_attr_value as base
+except ImportError:
+    import predict_obj_attr_value as base
 
 
 ROOT = Path(__file__).resolve().parents[2]
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 OUTPUT_DIR = MANUFACTURING_DIR / "results_object_attr_values"
-
-# Keep this reference before main() replaces base.make_model.
-ORIGINAL_MAKE_MODEL = base.make_model
-
-
-class SingleRowSafeModel:
-    """Work around SAP RPT's scalar-output failure for one-row queries."""
-
-    def __init__(self, model):
-        self.model = model
-
-    def fit(self, X, y):
-        self.model.fit(X, y)
-        return self
-
-    def predict(self, X):
-        if len(X) != 1:
-            return self.model.predict(X)
-
-        duplicated = pd.concat([X, X], axis=0, ignore_index=True)
-        predictions = np.asarray(self.model.predict(duplicated))
-        return predictions[:1]
-
-
-def make_model(task_type):
-    return SingleRowSafeModel(ORIGINAL_MAKE_MODEL(task_type))
 
 
 def find_target_columns(df):
@@ -100,7 +76,6 @@ def main():
     base.OUTPUT_DIR = OUTPUT_DIR
     base.numeric_regression_target = numeric_regression_target
     base.paired_columns = paired_columns
-    base.make_model = make_model
 
     results = []
 

@@ -3,7 +3,7 @@
 Outputs
 -------
 event_level_<suffix>.csv
-    One row per event, including event attributes and the number of relations
+    One row per event, including event attributes, their __exists flags, and the number of relations
     to retained objects. Events without retained objects are included.
 object_level_<suffix>.csv
     One row per object, including object attributes and lifecycle context.
@@ -11,7 +11,7 @@ object_level_<suffix>.csv
     Rows with a present timing attribute that is not a string beginning with
     an ASCII digit (0-9) are also omitted. This is not full timestamp validation.
 e2o_level_<suffix>.csv
-    One row per event-to-object relation, including event attributes and
+    One row per event-to-object relation, including event attributes, their __exists flags, and
     the object's position in its event lifecycle.
 o2o_level_<suffix>.csv
     One row per object-to-object relation. If the source log has no explicit
@@ -22,6 +22,11 @@ The converter accepts both the legacy OCEL JSON structure used by the supplied
 log (``ocel:events`` / ``ocel:objects`` dictionaries) and the OCEL 2.0 JSON
 structure (``events`` / ``objects`` lists).
 Existing output files are skipped; only missing CSV files are created.
+Scalar attribute values equal to "?" (ignoring surrounding whitespace) are
+treated as missing and exported as empty cells. Object rows containing these
+values are omitted by the existing missing-attribute validation.
+Event and object __exists flags indicate whether the attribute key is present,
+regardless of its value. Event rows with present but empty values are retained.
 Timestamp text, timezone offsets, and fractional seconds are preserved. Full date-and-time strings are detected
 by shape and calendar validity, not by field name. Date-only strings, numeric
 epochs, nulls, and invalid timestamps are not extracted.
@@ -83,8 +88,8 @@ def load_json_with_literal_string_escapes(file: Any) -> Any:
 
 
 def csv_value(value: Any) -> Any:
-    """Keep scalar values as-is and serialize nested values deterministically."""
-    if value is None:
+    """Normalize missing markers and serialize nested values deterministically."""
+    if value is None or (isinstance(value, str) and value.strip() == "?"):
         return np.nan
     if isinstance(value, (dict, list, tuple)):
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
@@ -601,7 +606,11 @@ def convert_ocel_to_tabular_views(
     # ------------------------------------------------------------------
     event_columns = [
         "event_id", "event_activity", "event_timestamp", "event_relation_count",
-        *[f"event_attr__{name}" for name in all_event_attributes],
+        *[
+            column
+            for name in all_event_attributes
+            for column in (f"event_attr__{name}__exists", f"event_attr__{name}")
+        ],
     ]
     event_rows = []
     e2o_rows = []
@@ -616,10 +625,15 @@ def convert_ocel_to_tabular_views(
             "event_timestamp": event["time"],
             "event_relation_count": len(relationships),
         }
+        attribute_columns = {}
+        observed_attributes = event["attributes"]
         for attribute_name in all_event_attributes:
-            event_row[f"event_attr__{attribute_name}"] = event["attributes"].get(
-                attribute_name, np.nan
+            exists = attribute_name in observed_attributes
+            attribute_columns[f"event_attr__{attribute_name}__exists"] = int(exists)
+            attribute_columns[f"event_attr__{attribute_name}"] = (
+                observed_attributes[attribute_name] if exists else ""
             )
+        event_row.update(attribute_columns)
         event_rows.append(event_row)
         for relation in relationships:
             object_id = str(relation.get("objectId"))
@@ -639,10 +653,7 @@ def convert_ocel_to_tabular_views(
                 ),
                 "next_object_activity": lifecycle.get("next_activity", np.nan),
             }
-            for attribute_name in all_event_attributes:
-                row[f"event_attr__{attribute_name}"] = event["attributes"].get(
-                    attribute_name, np.nan
-                )
+            row.update(attribute_columns)
             e2o_rows.append(row)
 
     event_df = safe_sort(
@@ -798,8 +809,11 @@ if __name__ == "__main__":
     LOGISTICS_DIR = PROJECT_ROOT / "Logistics"
     MANUFACTURING_DIR = PROJECT_ROOT / "Manufacturing"
     
-    input_prefix = MANUFACTURING_DIR / "log" # Logistics: "ContainerLogistics"  Manufacturing: "log" 
-    output_dir = MANUFACTURING_DIR / "manufact_tabular" # "container_logistics_tabular_o2o_masked" # "container_logistics_tabular" # "Manufacturing/manufact_tabular"
+    # input_prefix = MANUFACTURING_DIR / "log" # Logistics: "ContainerLogistics"  Manufacturing: "log" 
+    # output_dir = MANUFACTURING_DIR / "manufact_tabular" # "container_logistics_tabular_o2o_masked" # "container_logistics_tabular" # "Manufacturing/manufact_tabular"
+    
+    input_prefix = LOGISTICS_DIR / "ContainerLogistics"
+    output_dir = LOGISTICS_DIR / "container_logistics_tabular"
 
     for suffix in range(2, 3):
         json_path = Path(f"{input_prefix}_{suffix}.jsonocel")   # masked_o2o_relations_logistics/{input_prefix}_{suffix}_masked.jsonocel

@@ -12,7 +12,7 @@ Examples (from the Logistics directory):
 
 No model is loaded in prepare-only mode. Results then go into a preparation/subdirectory, 
 so they cannot be mistaken for model predictions. 
-Normal runs use SAP_RPT_OSS_Classifier and may download its pretrained checkpoints.
+Normal runs use model_api.create_model and may download pretrained checkpoints.
 
 Prepare-only: Reads the masked OCELs and their CSV tables, builds source features, and 
 runs DVIDEO to identify candidate missing O2O relations.
@@ -30,6 +30,11 @@ import sys
 
 import numpy as np
 import pandas as pd
+
+try:
+    from .model_api import create_model
+except ImportError:
+    from model_api import create_model
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -502,11 +507,13 @@ def main(argv: list[str] | None = None) -> int:
                 summary["context_rows_used"] = len(selected)
             else:
                 if ready and model is None:
-                    from sap_rpt_oss import SAP_RPT_OSS_Classifier
-                    model = SAP_RPT_OSS_Classifier(max_context_size=args.max_context_size,
-                                                 bagging=args.bagging, test_chunk_size=args.query_batch_size)
-                    model.seed = args.seed
-                    model.tokenizer.random_seed = args.seed
+                    model = create_model(
+                        "classification",
+                        max_context_size=args.max_context_size,
+                        bagging=args.bagging,
+                        test_chunk_size=args.query_batch_size,
+                        seed=args.seed,
+                    )
                 summary.update(predict(prepared, model, args.max_context_size, args.seed))
             
             prefix = f"ContainerLogistics_{log_id}"
