@@ -12,6 +12,9 @@ use classification. Add date attributes to DATE_TARGETS to regress in days.
 Constant context targets use their sole observed value without model inference.
 Results are grouped by prediction method; R2 is undefined (NaN) for constant
 evaluation targets or fewer than two evaluation rows.
+Rows containing e/E followed by a character other than '-' in explicitly
+configured numeric regression attributes are excluded before all experiments.
+Date and classification targets are exempt; source CSVs are not modified.
 """
 
 from pathlib import Path
@@ -49,7 +52,9 @@ MAX_CONTEXT_SIZE = 2048
 BAGGING = 1
 
 # Optional overrides, e.g. {"event_attr__status_code": "classification"}.
-TARGET_TYPES = {}
+TARGET_TYPES = {
+    "event_attr__s_co2e[kg]": "regression",
+}
 # Dates are converted to days since 2023-01-01 (UTC).
 DATE_TARGETS = set()
 DROP_FEATURE_COLUMNS = ["event_id"]
@@ -57,7 +62,39 @@ FLAG_SUFFIXES = ("__exists", "__applicable", "__exits")
 
 
 def read_csv_auto(path):
-    return pd.read_csv(path, sep=None, engine="python")
+    # Preserve exponent spelling until filtering (1e+05 must not become 100000).
+    numeric_types = {
+        target: str for target, task_type in TARGET_TYPES.items()
+        if task_type == "regression" and target not in DATE_TARGETS
+    }
+    return pd.read_csv(path, sep=None, engine="python", dtype=numeric_types)
+
+
+def filter_regression_rows(df, file_name):
+    """Exclude entire rows with disallowed exponents in configured targets."""
+    invalid_rows = pd.Series(False, index=df.index)
+    counts = {}
+    numeric_targets = [
+        target for target, task_type in TARGET_TYPES.items()
+        if task_type == "regression"
+        and target not in DATE_TARGETS
+        and target in df.columns
+    ]
+    for target in numeric_targets:
+        invalid = df[target].astype("string").str.contains(r"[eE][^-]", na=False)
+        invalid_rows |= invalid
+        if invalid.any():
+            counts[target] = int(invalid.sum())
+
+    filtered = df.loc[~invalid_rows].copy().reset_index(drop=True)
+    print(
+        f"{file_name}: excluded {int(invalid_rows.sum())} rows with "
+        f"disallowed exponent notation; matches per column: {counts}"
+    )
+    # Restore numeric feature types only after checking the original spelling.
+    for target in numeric_targets:
+        filtered[target] = pd.to_numeric(filtered[target], errors="raise")
+    return filtered
 
 
 def discover_files():
@@ -261,6 +298,7 @@ def main():
         # Repeated events would allow their values to leak between splits.
         if "event_id" in df.columns and df["event_id"].duplicated().any():
             raise ValueError(f"{file_path.name}: expected one row per event_id.")
+        df = filter_regression_rows(df, file_path.name)
         targets = find_attribute_value_columns(df)
         if not targets:
             print("No event-attribute value columns; skipped.")

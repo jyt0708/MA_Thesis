@@ -2,7 +2,7 @@
 
 INPUT_DIR contains event_level_*.csv and matching e2o_level_*.csv tables. 
 For seeds 42--44, hide approximately 10% of observed timestamps and regress 
-fractional days since 2023-01-01 UTC. 
+fractional days relative to the mean context timestamp for each run.
 Blank timestamps are excluded from evaluation; malformed observed timestamps
 raise an error.
 
@@ -35,9 +35,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 MANUFACTURING_DIR = ROOT / "Manufacturing" / "manufact_tabular"
 LOGISTICS_DIR = ROOT / "Logistics" / "container_logistics_tabular"
-INPUT_DIR = LOGISTICS_DIR  # MANUFACTURING_DIR or LOGISTICS_DIR.
+INPUT_DIR = MANUFACTURING_DIR  # MANUFACTURING_DIR or LOGISTICS_DIR.
 INPUT_PATTERN = "event_level_*.csv"
-OUTPUT_DIR = LOGISTICS_DIR / "results_event_timestamp"
+OUTPUT_DIR = MANUFACTURING_DIR / "results_event_timestamp"
 
 MISSING_RATE = 0.10
 SEEDS = [42, 43, 44]
@@ -45,7 +45,6 @@ MAX_CONTEXT_SIZE = 2048
 BAGGING = 1
 
 TARGET = "event_timestamp"
-TIME_ORIGIN = pd.Timestamp("2023-01-01", tz="UTC")
 RELATED_OBJECT_COUNT = "related_object_count"
 FLAG_SUFFIXES = ("__exists", "__applicable", "__exits")
 METRIC_COLUMNS = ["RMSE", "MAE", "R2", "MAPE_percent"]
@@ -78,10 +77,9 @@ def file_identity(path):
     return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix()
 
 
-def numeric_timestamp_target(values):
-    """Normalize mixed ISO timestamps/offsets to UTC, retaining sub-day precision."""
-    datetimes = pd.to_datetime(values, format="%Y-%m-%d %H:%M:%S", errors="raise", utc=True)
-    return (datetimes - TIME_ORIGIN).dt.total_seconds() / 86_400
+def numeric_timestamp_target(datetimes, time_origin):
+    """Convert UTC timestamps to days from the context mean, retaining sub-day precision."""
+    return (datetimes - time_origin).dt.total_seconds() / 86_400
 
 
 def prepare_features(events, relations):
@@ -126,14 +124,18 @@ def run_one(events, relations, file_name, seed):
     if len(eligible) < 3:
         warnings.warn(f"{file_name}: fewer than 3 observed timestamps; skipped.")
         return None
-    y = numeric_timestamp_target(events.loc[observed, TARGET])
-    if not np.isfinite(y.to_numpy(dtype=float)).all():
-        raise ValueError(f"{file_name}: observed timestamps must convert to finite days.")
+    datetimes = pd.to_datetime(
+        events.loc[observed, TARGET], format="%Y-%m-%d %H:%M:%S", errors="raise", utc=True,
+    )
 
     # Keep at least two regression context rows, and at least one masked row.
     n_mask = min(max(1, int(round(len(eligible) * MISSING_RATE))), len(eligible) - 2)
     query_idx = np.random.default_rng(seed).choice(eligible, size=n_mask, replace=False)
     context_idx = np.setdiff1d(eligible, query_idx)
+    time_origin = datetimes.loc[context_idx].mean()
+    y = numeric_timestamp_target(datetimes, time_origin)
+    if not np.isfinite(y.to_numpy(dtype=float)).all():
+        raise ValueError(f"{file_name}: observed timestamps must convert to finite days.")
     model = create_model(
         "regression", max_context_size=MAX_CONTEXT_SIZE, bagging=BAGGING, seed=seed,
     )
@@ -164,7 +166,7 @@ def run_one(events, relations, file_name, seed):
         "true_timestamp": pd.to_datetime(
             events.loc[query_idx, TARGET], format="mixed", utc=True,
         ).to_numpy(),
-        "predicted_timestamp": TIME_ORIGIN + pd.to_timedelta(y_pred, unit="D"),
+        "predicted_timestamp": time_origin + pd.to_timedelta(y_pred, unit="D"),
         "true_days": y_true,
         "predicted_days": y_pred,
         "absolute_error_days": np.abs(y_true - y_pred),
