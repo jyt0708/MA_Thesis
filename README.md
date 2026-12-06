@@ -73,9 +73,11 @@ This checks imports without loading model weights or running predictions:
 python -c "import sap_rpt_oss; from src.main.relations import predict_o2o_with_dvideo; print('Setup OK')"
 ```
 
-## 6. Add data and choose an experiment
+## 6. Use the included data and choose an experiment
 
-Datasets, generated CSVs, constraint YAML files, results, and model weights are excluded from Git. Obtain the input logs separately and place them under `Logistics/` or `Manufacturing/`.
+`Logistics/` and `Manufacturing/` each contain two example logs, their corresponding CSV tables, and initial evaluation results. You can use these files to start running experiments.
+
+To generate more synthetic logs, use CPN Tools to run the corresponding simulation model. Save the new logs under `Logistics/` or `Manufacturing/`, then convert them into CSV tables using `src/main/json_to_csv.py`.
 
 | Location | Purpose |
 |---|---|
