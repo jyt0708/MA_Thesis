@@ -19,6 +19,7 @@ classification targets are exempt. Source CSV files are not modified.
 """
 
 from pathlib import Path
+import sys
 import warnings
 
 warnings.filterwarnings(
@@ -37,17 +38,19 @@ from sklearn.metrics import (
     r2_score,
 )
 
-try:
-    from .model_api import create_model
-except ImportError:
-    from model_api import create_model
+if __package__:
+    from ..model_api import create_model
+else:
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
 # ============================================================
 # CONFIG
 # ============================================================
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 LOGISTICS_DIR = ROOT / "Logistics"
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 INPUT_DIR = LOGISTICS_DIR / "container_logistics_tabular"

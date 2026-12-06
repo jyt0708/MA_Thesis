@@ -1,6 +1,6 @@
 """Evaluate masked event-attribute presence labels using the shared model API.
 
-Run with ``python src/main/predict_event_attr.py``; configure paths below.
+Run with ``python src/main/events/predict_event_attr.py``; configure paths below.
 Like predict_obj_attr.py, this evaluates a stratified 10% mask for seeds 42--44
 and writes per-run, per-file, and overall binary classification metrics.
 It predicts presence (0/1), not attribute values or attribute names.
@@ -20,22 +20,25 @@ from __future__ import annotations
 import gc
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 
-try:
-    from .model_api import create_model
-    from .predict_obj_attr import (
+if __package__:
+    from ..model_api import create_model
+    from ..objects.predict_obj_attr import (
         aggregate_results,
         calculate_metrics,
         detect_delimiter,
         stratified_mask_indices,
         write_run_checkpoint,
     )
-except ImportError:
-    from model_api import create_model
-    from predict_obj_attr import (
+else:
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
+    from src.main.objects.predict_obj_attr import (
         aggregate_results,
         calculate_metrics,
         detect_delimiter,
@@ -44,7 +47,7 @@ except ImportError:
     )
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 LOGISTICS_DIR = ROOT / "Logistics"
 INPUT_DIR = MANUFACTURING_DIR / "manufact_tabular"

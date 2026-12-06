@@ -5,10 +5,10 @@ Original OCELs are read ONLY for evaluation after queries/predictions have been 
 DVIDEO and its first-ten candidate limit are unchanged. 
 Every predicted endpoint must belong to its candidate set.
 
-Examples (from the Logistics directory):
-    python predict_o2o_new.py --domain logistics --prepare-only
-    python predict_o2o_new.py --domain logistics
-    python predict_o2o_new.py --domain logistics --log-ids 2 --max-context-size 8192 --bagging 8
+Examples (from the repository root):
+    python src/main/relations/predict_o2o_with_dvideo.py --domain logistics --prepare-only
+    python src/main/relations/predict_o2o_with_dvideo.py --domain logistics
+    python src/main/relations/predict_o2o_with_dvideo.py --domain logistics --log-ids 2 --max-context-size 8192 --bagging 8
 
 No model is loaded in prepare-only mode. Results then go into a preparation/subdirectory, 
 so they cannot be mistaken for model predictions. 
@@ -31,13 +31,15 @@ import sys
 import numpy as np
 import pandas as pd
 
-try:
-    from .model_api import create_model
-except ImportError:
-    from model_api import create_model
+if __package__:
+    from ..model_api import create_model
+else:
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 LOGISTICS_DIR = ROOT / "Logistics"
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 sys.path.insert(0, str(ROOT / "coopis-dvideo" / "detection"))

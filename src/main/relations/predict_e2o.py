@@ -79,6 +79,7 @@ remains in the context.
 """
 
 from pathlib import Path
+import sys
 from collections import Counter
 import warnings
 
@@ -91,14 +92,18 @@ from sklearn.metrics import (
 )
 
 if __package__:
-    from .model_api import create_model
+    from ..model_api import create_model
 else:
-    from model_api import create_model
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
 # ============================================================
 # CONFIG
 # ============================================================
+
+ROOT = Path(__file__).resolve().parents[3]
 
 FILES = []
 
@@ -106,7 +111,7 @@ FILES = []
 INPUT_GLOB = "Manufacturing/manufact_tabular/e2o_level*.csv"
 # INPUT_GLOB = "container_logistics_tabular/e2o_level*.csv"
 
-OUTPUT_DIR = Path("Manufacturing/results_e2o")
+OUTPUT_DIR = ROOT / "Manufacturing/results_e2o"
 # OUTPUT_DIR = Path("logistics_old_results/results_e2o")
 
 TARGET = "object_id"
@@ -135,10 +140,11 @@ def read_csv_auto(path):
 
 
 def discover_files():
-    paths = [Path(p) for p in FILES]
+    paths = [Path(p).expanduser() for p in FILES]
+    paths = [p if p.is_absolute() else ROOT / p for p in paths]
 
     if INPUT_GLOB:
-        paths.extend(Path().glob(INPUT_GLOB))
+        paths.extend(ROOT.glob(INPUT_GLOB))
 
     unique = []
     seen = set()

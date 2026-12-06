@@ -269,10 +269,10 @@ def main(argv: list[str] | None = None) -> int:
             args.output_dir = LOGISTICS_DIR / f"results_dvideo_o2o{domain_suffix}"
 
     try:
-        if __package__:
-            from .container_logistics_constraints.generate_o2o_constraints import discover_logs
-        else:
-            from container_logistics_constraints.generate_o2o_constraints import discover_logs
+        # Direct script execution adds src/main, but the moved generator is under ROOT.
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from main.container_logistics_constraints.generate_o2o_constraints import discover_logs
         originals = discover_logs(args.original_dir)
         
         if args.logs:

@@ -6,19 +6,40 @@ interface, backend-specific loading and inference belong in the adapter. Feature
 preparation, masking, context selection, candidate filtering, and metrics remain
 in the experiment script.
 
+Prediction scripts are grouped by target under `src/main/`:
+
+- `events/`: event types, timestamps, attribute presence, and attribute values.
+- `objects/`: missing object records, types, attribute presence, and attribute values.
+- `relations/`: E2O and O2O endpoint prediction, including candidate ranking and DVIDEO variants.
+
+`model_api.py` stays shared in `src/main/`. Data, constraints, and results stay in
+the repository's `Logistics/` and `Manufacturing/` directories.
+
+Run scripts using their new paths or module names from the repository root:
+
+```powershell
+python src/main/relations/predict_o2o_grouped.py --domain logistics --prepare-only
+python -m src.main.relations.predict_o2o_grouped --domain logistics --prepare-only
+```
+
+Event and object scripts use the configuration constants in their source files.
+For example, run `python src/main/events/predict_event_type.py` or
+`python -m src.main.events.predict_event_type`. Direct script execution also
+works with an absolute script path from another working directory; default data
+paths resolve from the repository root.
+
 **Current support:** only `backend="sap_rpt_oss"` is implemented. SAP RPT 1.6 and
 other backends require additional implementation. All examples explicitly marked
 **pseudocode** describe future changes and cannot run as written.
 
 ## 1. Use the current shared interface
 
-This example uses the implemented API. Run it with `src/main` on the Python import
-path, as when running a prediction script from that directory. SAP dependencies,
+This example uses the implemented API. Run it from the repository root. SAP dependencies,
 checkpoint access, and sufficient inference resources must be available.
 
 ```python
 import pandas as pd
-from model_api import ModelConfig, create_model
+from src.main.model_api import ModelConfig, create_model
 
 X_context = pd.DataFrame({"weight": [1.0, 1.5, 8.0, 9.0]})
 y_context = pd.Series(["small", "small", "large", "large"])
@@ -47,7 +68,7 @@ call inside the inference branch to preserve prepare-only/build-only modes.
 Replace direct SAP imports with:
 
 ```python
-from model_api import create_model
+from src.main.model_api import create_model
 ```
 
 Replace classifier construction with:

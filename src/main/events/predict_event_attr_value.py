@@ -1,6 +1,6 @@
 """Evaluate SAP RPT 1-OSS on missing event-attribute values.
 
-Run with ``python src/main/predict_event_attr_value.py``. Configure input/output
+Run with ``python src/main/events/predict_event_attr_value.py``. Configure input/output
 paths and optional target-type overrides below. Each experiment hides 10% of
 observed values, trains on the remaining events, and evaluates the hidden values
 for seeds 42, 43, and 44. Existing missing cells have no ground truth and are
@@ -18,6 +18,7 @@ Date and classification targets are exempt; source CSVs are not modified.
 """
 
 from pathlib import Path
+import sys
 import warnings
 
 import numpy as np
@@ -31,16 +32,18 @@ from sklearn.metrics import (
 )
 
 if __package__:
-    from .model_api import create_model
+    from ..model_api import create_model
 else:
-    from model_api import create_model
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
 # ============================================================
 # CONFIG
 # ============================================================
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 INPUT_DIR = MANUFACTURING_DIR / "manufact_tabular"
 INPUT_PATTERNS = ("event_level_*.csv",)  

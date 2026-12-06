@@ -63,6 +63,7 @@ context labels. Therefore:
 """
 
 from pathlib import Path
+import sys
 from collections import Counter
 import warnings
 
@@ -75,14 +76,18 @@ from sklearn.metrics import (
 )
 
 if __package__:
-    from .model_api import create_model
+    from ..model_api import create_model
 else:
-    from model_api import create_model
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
 # ============================================================
 # CONFIG
 # ============================================================
+
+ROOT = Path(__file__).resolve().parents[3]
 
 FILES = [
     "Manufacturing/manufact_tabular/o2o_level.csv" 
@@ -91,7 +96,7 @@ FILES = [
 
 INPUT_GLOB = "Manufacturing/manufact_tabular/o2o_level_*.csv" # "container_logistics_tabular/o2o_level_*.csv" # "Manufacturing/manufact_tabular/o2o_level_*.csv"
 
-OUTPUT_DIR = Path("Manufacturing/results_o2o") # Path("results_o2o") # Path("Manufacturing/results_o2o")
+OUTPUT_DIR = ROOT / "Manufacturing/results_o2o" # Path("results_o2o") # Path("Manufacturing/results_o2o")
 
 TARGET = "target_object_id"
 
@@ -117,11 +122,12 @@ def read_csv_auto(path):
 
 
 def discover_files():
-    paths = [Path(p) for p in FILES]
+    paths = [Path(p).expanduser() for p in FILES]
+    paths = [p if p.is_absolute() else ROOT / p for p in paths]
 
     if INPUT_GLOB:
         paths.extend(
-            Path().glob(INPUT_GLOB)
+            ROOT.glob(INPUT_GLOB)
         )
     print(f"paths: {paths}")
 

@@ -10,9 +10,9 @@ Unsupported candidates are not injected into the context, and predictions stay
 within each query's own DVIDEO candidate set.
 
 Examples (from the repository root):
-    python src/main/predict_o2o_grouped.py --domain logistics --prepare-only
-    python src/main/predict_o2o_grouped.py --domain logistics --log-ids 1
-    python src/main/predict_o2o_grouped.py --domain logistics --max-classes-per-group 32
+    python src/main/relations/predict_o2o_grouped.py --domain logistics --prepare-only
+    python src/main/relations/predict_o2o_grouped.py --domain logistics --log-ids 1
+    python src/main/relations/predict_o2o_grouped.py --domain logistics --max-classes-per-group 32
 
 Prepare-only builds the same grouped contexts without loading a model. Results
 default to Logistics/results_o2o_new_grouped[_DOMAIN], with preparation-only
@@ -32,10 +32,12 @@ import numpy as np
 
 if __package__:
     from . import predict_o2o_with_dvideo as base
-    from .model_api import create_model
+    from ..model_api import create_model
 else:
-    import predict_o2o_with_dvideo as base
-    from model_api import create_model
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.relations import predict_o2o_with_dvideo as base
+    from src.main.model_api import create_model
 
 
 # The OSS cross-entropy tokenizer retains QUANTILE_DIMENSION (64) minus 2 IDs.

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
+import sys
 import warnings
 
 import numpy as np
@@ -33,16 +34,18 @@ from sklearn.metrics import (
     r2_score,
 )
 
-try:
-    from .model_api import create_model
-except ImportError:
-    from model_api import create_model
+if __package__:
+    from ..model_api import create_model
+else:
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 LOGISTICS_DIR = ROOT / "Logistics"
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 

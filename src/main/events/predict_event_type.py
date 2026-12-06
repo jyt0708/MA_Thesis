@@ -1,6 +1,6 @@
 """Evaluate missing event types, following predict_obj_type.py.
 
-Run with ``python src/main/predict_event_type.py``; configure paths below.
+Run with ``python src/main/events/predict_event_type.py``; configure paths below.
 Event types are stored in the event_activity column of event_level CSVs.
 Each experiment hides approximately 10% of observed labels within each class,
 preserves at least one context example per class, and evaluates seeds 42--44.
@@ -14,6 +14,7 @@ Inputs are never modified. Metrics are saved per run, per file, and overall.
 """
 
 from pathlib import Path
+import sys
 import warnings
 
 import numpy as np
@@ -21,16 +22,18 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
 if __package__:
-    from .model_api import create_model
+    from ..model_api import create_model
 else:
-    from model_api import create_model
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
 # ============================================================
 # CONFIG
 # ============================================================
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 LOGISTICS_DIR = ROOT / "Logistics"
 

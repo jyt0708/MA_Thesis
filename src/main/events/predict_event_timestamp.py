@@ -18,20 +18,23 @@ MAE and RMSE are in hours. Predictions are also saved as UTC timestamps.
 """
 
 from pathlib import Path
+import sys
 import warnings
 
 import numpy as np
 import pandas as pd
 
 if __package__:
-    from .model_api import create_model
+    from ..model_api import create_model
     from .predict_event_attr_value import regression_metrics
 else:
-    from model_api import create_model
-    from predict_event_attr_value import regression_metrics
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
+    from src.main.events.predict_event_attr_value import regression_metrics
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 MANUFACTURING_DIR = ROOT / "Manufacturing" / "manufact_tabular"
 LOGISTICS_DIR = ROOT / "Logistics" / "container_logistics_tabular"

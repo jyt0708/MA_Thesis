@@ -18,6 +18,7 @@ Change FILES and/or INPUT_GLOB below to point at your object_level CSV files.
 """
 
 from pathlib import Path
+import sys
 import warnings
 
 import numpy as np
@@ -28,10 +29,12 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-try:
-    from .model_api import create_model
-except ImportError:
-    from model_api import create_model
+if __package__:
+    from ..model_api import create_model
+else:
+    # Allow direct execution from any working directory.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.main.model_api import create_model
 
 
 # ============================================================
@@ -42,7 +45,7 @@ FILES = [
     # Add individual CSV files here when needed.
 ]
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 LOGISTICS_DIR = ROOT / "Logistics"
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 
@@ -77,8 +80,9 @@ def read_csv_auto(path):
 
 
 def discover_files():
-    paths = [Path(p) for p in FILES]
-    paths.extend(Path().glob(INPUT_GLOB))
+    paths = [Path(p).expanduser() for p in FILES]
+    paths = [p if p.is_absolute() else ROOT / p for p in paths]
+    paths.extend(ROOT.glob(INPUT_GLOB))
 
     result = []
     seen = set()
