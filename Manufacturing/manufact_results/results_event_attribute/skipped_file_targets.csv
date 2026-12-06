@@ -1,0 +1,3 @@
+file,target,label_source,n_rows,n_positive,n_negative,n_positive_event_activities,positive_event_activities,excluded_invalid_target_rows,reason
+event_level_1.csv,event_attr__p_duration[s]__exists,explicit_flag,38531,38531,0,11,AssembleHinge|CheckFemalePart|CheckMalePart|CoatPart|CuttFemalePart|CuttMalePart|FormSteelSheet|HeatSteelSheet|MoveParts|PackHinges|SplitSteelSheet,0,each class requires at least 2 events for stratified evaluation
+event_level_2.csv,event_attr__p_duration[s]__exists,explicit_flag,38530,38530,0,11,AssembleHinge|CheckFemalePart|CheckMalePart|CoatPart|CuttFemalePart|CuttMalePart|FormSteelSheet|HeatSteelSheet|MoveParts|PackHinges|SplitSteelSheet,0,each class requires at least 2 events for stratified evaluation

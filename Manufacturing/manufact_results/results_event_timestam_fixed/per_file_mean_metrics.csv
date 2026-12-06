@@ -1,0 +1,3 @@
+file,target,RMSE,MAE,R2,MAPE_percent
+Manufacturing/manufact_tabular/event_level_1.csv,event_timestamp,22.967706538161583,20.302930616835365,0.01849166724590508,0.898177350059048
+Manufacturing/manufact_tabular/event_level_2.csv,event_timestamp,23.039852615068742,20.373377647047516,0.015194131939791578,0.9012034398315132

@@ -1,0 +1,4 @@
+,Accuracy,Accuracy,Precision_macro,Precision_macro,Recall_macro,Recall_macro,F1_macro,F1_macro,Precision_weighted,Precision_weighted,Recall_weighted,Recall_weighted,F1_weighted,F1_weighted
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+target,,,,,,,,,,,,,,
+event_activity,0.9221818496409725,0.00018352109555840163,0.8761619437154424,0.04177506700473442,0.8765231398863653,0.04217333809512272,0.8705137985621758,0.044056487627844025,0.9218350859467963,0.0004404516945174617,0.9221818496409725,0.00018352109555840163,0.9171558985197286,0.0014220032244799787
