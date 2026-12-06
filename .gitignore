@@ -66,3 +66,4 @@ node_modules/
 .vscode/
 sap-rpt-1-oss/
 src/tests
+/Manufacturing_old/
