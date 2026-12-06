@@ -1,0 +1,3 @@
+[submodule "coopis-dvideo"]
+	path = coopis-dvideo
+	url = https://gitlab.lrz.de/ucc-research/coopis-dvideo.git

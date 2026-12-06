@@ -62,12 +62,16 @@ DEFAULT_CONFIG = ModelConfig()
 
 
 class SapRptAdapter:
-    """Single-target SAP adapter with stable prediction shapes.
-
-    fit() supplies context to the pretrained model; it does not fine-tune it.
-    Instances hold mutable fitted context: do not share one across concurrent
-    experiments. Single-row queries are duplicated inside this adapter to avoid
-    SAP's scalar-output failure, then trimmed back to the original row count.
+    """A wrapper around the SAP RPT model.
+    
+    Gives all prediction scripts the same interface.
+    
+    It handles:
+    - Model creation: selects the SAP classifier or regressor and applies settings 
+    such as checkpoint, context size, bagging, and seed.
+    - Prediction calls: forwards fit(), predict(), and predict_proba() to SAP RPT.
+    - Output validation: checks that predictions contain one result per row and that probability columns match classes_.
+    - Experiment metadata: model name, version, and settings in a JSON-serializable dictionary.
     """
 
     def __init__(self, task_type: TaskType, config: ModelConfig):
