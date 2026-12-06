@@ -14,7 +14,7 @@ Each experiment must have:
 
 OUTPUT_DIR receives masked_predictions.csv, per-run and per-file metrics, and 
 mean/SD across files after averaging seeds within a file.
-MAE is in hours; RMSE is in days. Predictions are also saved as UTC timestamps.
+MAE and RMSE are in hours. Predictions are also saved as UTC timestamps.
 """
 
 from pathlib import Path
@@ -37,7 +37,7 @@ MANUFACTURING_DIR = ROOT / "Manufacturing" / "manufact_tabular"
 LOGISTICS_DIR = ROOT / "Logistics" / "container_logistics_tabular"
 INPUT_DIR = MANUFACTURING_DIR  # MANUFACTURING_DIR or LOGISTICS_DIR.
 INPUT_PATTERN = "event_level_*.csv"
-OUTPUT_DIR = MANUFACTURING_DIR / "results_event_timestamp"
+OUTPUT_DIR = INPUT_DIR.parent / "results_event_timestamp"
 
 MISSING_RATE = 0.10
 SEEDS = [42, 43, 44]
