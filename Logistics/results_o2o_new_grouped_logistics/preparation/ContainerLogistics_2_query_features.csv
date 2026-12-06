@@ -1,0 +1,482 @@
+source_object_id,source_object_type,relation_origin,source_event_count,source_o2o_degree
+Container_13,Container,explicit,14,7
+Container_86,Container,explicit,14,7
+Container_107,Container,explicit,14,7
+Container_103,Container,explicit,14,7
+Container_105,Container,explicit,14,7
+Container_9,Container,explicit,11,4
+Container_111,Container,explicit,14,7
+Container_125,Container,explicit,14,7
+Container_112,Container,explicit,14,7
+Container_128,Container,explicit,14,7
+Container_152,Container,explicit,14,7
+Container_6,Container,explicit,14,7
+Container_131,Container,explicit,13,6
+Container_114,Container,explicit,14,7
+Container_117,Container,explicit,14,7
+Container_115,Container,explicit,13,6
+Container_163,Container,explicit,14,7
+Container_30,Container,explicit,14,7
+Container_122,Container,explicit,14,7
+Container_121,Container,explicit,14,7
+Container_118,Container,explicit,14,7
+Container_129,Container,explicit,14,7
+Container_5,Container,explicit,14,7
+Container_133,Container,explicit,14,7
+Container_196,Container,explicit,14,7
+Container_161,Container,explicit,12,5
+Container_162,Container,explicit,14,7
+Container_141,Container,explicit,10,3
+Container_145,Container,explicit,14,7
+Container_135,Container,explicit,11,4
+Container_7,Container,explicit,14,7
+Container_138,Container,explicit,14,7
+Container_137,Container,explicit,14,7
+Container_150,Container,explicit,13,7
+Container_139,Container,explicit,14,7
+Container_142,Container,explicit,13,7
+Container_149,Container,explicit,13,7
+Container_146,Container,explicit,14,7
+Container_148,Container,explicit,13,7
+Container_143,Container,explicit,10,4
+Container_8,Container,explicit,11,5
+Container_158,Container,explicit,14,7
+Container_151,Container,explicit,14,7
+Container_174,Container,explicit,13,7
+Container_160,Container,explicit,10,3
+Container_176,Container,explicit,14,7
+Container_165,Container,explicit,12,5
+Container_43,Container,explicit,14,7
+Container_153,Container,explicit,14,7
+Container_157,Container,explicit,11,4
+Container_177,Container,explicit,14,7
+Container_182,Container,explicit,12,5
+Container_192,Container,explicit,14,7
+Container_38,Container,explicit,14,7
+Container_173,Container,explicit,13,7
+Container_171,Container,explicit,14,7
+Container_172,Container,explicit,14,7
+Container_170,Container,explicit,10,3
+Container_169,Container,explicit,14,7
+Container_217,Container,explicit,13,7
+Container_175,Container,explicit,13,6
+Container_187,Container,explicit,9,2
+Container_34,Container,explicit,14,7
+Container_235,Container,explicit,14,7
+Container_185,Container,explicit,14,7
+Container_188,Container,explicit,14,7
+Container_193,Container,explicit,14,7
+Container_214,Container,explicit,14,7
+Container_205,Container,explicit,10,3
+Container_1,Container,explicit,14,7
+Container_33,Container,explicit,10,3
+Container_186,Container,explicit,14,7
+Container_184,Container,explicit,10,3
+Container_198,Container,explicit,14,7
+Container_195,Container,explicit,14,7
+Container_219,Container,explicit,14,7
+Container_14,Container,explicit,14,7
+Container_206,Container,explicit,14,7
+Container_213,Container,explicit,14,7
+Container_212,Container,explicit,14,7
+Container_208,Container,explicit,14,7
+Container_209,Container,explicit,14,7
+Container_210,Container,explicit,9,2
+Container_27,Container,explicit,14,7
+Container_223,Container,explicit,14,7
+Container_236,Container,explicit,13,6
+Container_228,Container,explicit,14,7
+Container_220,Container,explicit,14,7
+Container_266,Container,explicit,13,7
+Container_232,Container,explicit,14,7
+Container_270,Container,explicit,14,7
+Container_254,Container,explicit,13,6
+Container_256,Container,explicit,14,7
+Container_12,Container,explicit,9,2
+Container_226,Container,explicit,14,7
+Container_225,Container,explicit,12,5
+Container_245,Container,explicit,14,7
+Container_241,Container,explicit,11,4
+Container_274,Container,explicit,14,7
+Container_227,Container,explicit,13,6
+Container_239,Container,explicit,12,5
+Container_265,Container,explicit,14,7
+Container_308,Container,explicit,14,7
+Container_253,Container,explicit,14,7
+Container_278,Container,explicit,13,6
+Container_255,Container,explicit,14,7
+Container_298,Container,explicit,13,7
+Container_268,Container,explicit,14,7
+Container_247,Container,explicit,14,7
+Container_238,Container,explicit,13,6
+Container_283,Container,explicit,14,7
+Container_264,Container,explicit,13,6
+Container_16,Container,explicit,14,7
+Container_269,Container,explicit,14,7
+Container_246,Container,explicit,13,6
+Container_304,Container,explicit,14,7
+Container_277,Container,explicit,10,3
+Container_19,Container,explicit,14,7
+Container_316,Container,explicit,9,2
+Container_271,Container,explicit,14,7
+Container_292,Container,explicit,14,7
+Container_276,Container,explicit,9,2
+Container_288,Container,explicit,14,7
+Container_272,Container,explicit,14,7
+Container_284,Container,explicit,11,4
+Container_320,Container,explicit,14,7
+Container_2,Container,explicit,14,7
+Container_106,Container,explicit,13,6
+Container_307,Container,explicit,14,7
+Container_314,Container,explicit,14,7
+Container_295,Container,explicit,14,7
+Container_287,Container,explicit,14,7
+Container_23,Container,explicit,14,7
+Container_297,Container,explicit,12,5
+Container_302,Container,explicit,14,7
+Container_377,Container,explicit,13,7
+Container_337,Container,explicit,11,4
+Container_309,Container,explicit,14,7
+Container_299,Container,explicit,14,7
+Container_20,Container,explicit,14,7
+Container_300,Container,explicit,10,4
+Container_358,Container,explicit,13,7
+Container_334,Container,explicit,14,7
+Container_341,Container,explicit,14,7
+Container_328,Container,explicit,14,7
+Container_318,Container,explicit,14,7
+Container_336,Container,explicit,14,7
+Container_340,Container,explicit,14,7
+Container_322,Container,explicit,9,2
+Container_360,Container,explicit,14,7
+Container_346,Container,explicit,14,7
+Container_400,Container,explicit,14,7
+Container_344,Container,explicit,14,7
+Container_347,Container,explicit,14,7
+Container_325,Container,explicit,14,7
+Container_332,Container,explicit,14,7
+Container_329,Container,explicit,14,7
+Container_17,Container,explicit,14,7
+Container_350,Container,explicit,14,7
+Container_343,Container,explicit,9,2
+Container_326,Container,explicit,14,7
+Container_331,Container,explicit,14,7
+Container_356,Container,explicit,14,7
+Container_348,Container,explicit,14,7
+Container_362,Container,explicit,14,7
+Container_21,Container,explicit,14,7
+Container_342,Container,explicit,14,7
+Container_353,Container,explicit,14,7
+Container_357,Container,explicit,14,7
+Container_440,Container,explicit,14,7
+Container_379,Container,explicit,14,7
+Container_369,Container,explicit,14,7
+Container_451,Container,explicit,13,7
+Container_384,Container,explicit,14,7
+Container_386,Container,explicit,14,7
+Container_453,Container,explicit,13,7
+Container_24,Container,explicit,14,7
+Container_367,Container,explicit,14,7
+Container_352,Container,explicit,14,7
+Container_376,Container,explicit,14,7
+Container_501,Container,explicit,14,7
+Container_383,Container,explicit,10,3
+Container_378,Container,explicit,14,7
+Container_372,Container,explicit,14,7
+Container_368,Container,explicit,14,7
+Container_365,Container,explicit,12,5
+Container_363,Container,explicit,10,3
+Container_418,Container,explicit,14,7
+Container_425,Container,explicit,14,7
+Container_464,Container,explicit,14,7
+Container_403,Container,explicit,14,7
+Container_424,Container,explicit,14,7
+Container_44,Container,explicit,14,7
+Container_462,Container,explicit,14,7
+Container_385,Container,explicit,14,7
+Container_414,Container,explicit,14,7
+Container_465,Container,explicit,14,7
+Container_390,Container,explicit,14,7
+Container_406,Container,explicit,14,7
+Container_389,Container,explicit,14,7
+Container_397,Container,explicit,14,7
+Container_433,Container,explicit,14,7
+Container_31,Container,explicit,14,7
+Container_461,Container,explicit,14,7
+Container_393,Container,explicit,14,7
+Container_392,Container,explicit,14,7
+Container_419,Container,explicit,14,7
+Container_413,Container,explicit,14,7
+Container_73,Container,explicit,14,7
+Container_410,Container,explicit,14,7
+Container_399,Container,explicit,14,7
+Container_412,Container,explicit,12,6
+Container_422,Container,explicit,14,7
+Container_409,Container,explicit,14,7
+Container_427,Container,explicit,14,7
+Container_398,Container,explicit,12,5
+Container_443,Container,explicit,11,4
+Container_448,Container,explicit,14,7
+Container_480,Container,explicit,14,7
+Container_498,Container,explicit,14,7
+Container_436,Container,explicit,12,5
+Container_446,Container,explicit,14,7
+Container_408,Container,explicit,10,3
+Container_411,Container,explicit,14,7
+Container_430,Container,explicit,14,7
+Container_415,Container,explicit,12,5
+Container_437,Container,explicit,14,7
+Container_478,Container,explicit,14,7
+Container_431,Container,explicit,14,7
+Container_447,Container,explicit,14,7
+Container_421,Container,explicit,14,7
+Container_39,Container,explicit,14,7
+Container_471,Container,explicit,13,7
+Container_445,Container,explicit,14,7
+Container_432,Container,explicit,14,7
+Container_505,Container,explicit,14,7
+Container_565,Container,explicit,9,2
+Container_472,Container,explicit,14,7
+Container_468,Container,explicit,14,7
+Container_497,Container,explicit,14,7
+Container_489,Container,explicit,14,7
+Container_463,Container,explicit,14,7
+Container_485,Container,explicit,14,7
+Container_460,Container,explicit,14,7
+Container_486,Container,explicit,13,6
+Container_507,Container,explicit,14,7
+Container_484,Container,explicit,14,7
+Container_11,Container,explicit,10,3
+Container_549,Container,explicit,13,7
+Container_516,Container,explicit,14,7
+Container_476,Container,explicit,8,2
+Container_513,Container,explicit,14,7
+Container_523,Container,explicit,14,7
+Container_520,Container,explicit,14,7
+Container_473,Container,explicit,11,4
+Container_475,Container,explicit,13,6
+Container_504,Container,explicit,14,7
+Container_495,Container,explicit,14,7
+Container_542,Container,explicit,14,7
+Container_518,Container,explicit,13,6
+Container_526,Container,explicit,14,7
+Container_506,Container,explicit,14,7
+Container_64,Container,explicit,12,6
+Container_503,Container,explicit,14,7
+Container_547,Container,explicit,10,3
+Container_563,Container,explicit,13,7
+Container_559,Container,explicit,13,7
+Container_509,Container,explicit,13,7
+Container_555,Container,explicit,11,5
+Container_45,Container,explicit,14,7
+Container_525,Container,explicit,14,7
+Container_519,Container,explicit,14,7
+Container_556,Container,explicit,14,7
+Container_550,Container,explicit,13,7
+Container_527,Container,explicit,9,3
+Container_511,Container,explicit,14,7
+Container_58,Container,explicit,14,7
+Container_512,Container,explicit,14,7
+Container_572,Container,explicit,13,6
+Container_534,Container,explicit,13,7
+Container_528,Container,explicit,13,7
+Container_577,Container,explicit,13,7
+Container_553,Container,explicit,11,7
+Container_539,Container,explicit,10,3
+Container_541,Container,explicit,12,5
+Container_554,Container,explicit,14,7
+Container_552,Container,explicit,14,7
+Container_558,Container,explicit,14,7
+Container_41,Container,explicit,14,7
+Container_562,Container,explicit,14,7
+Container_538,Container,explicit,14,7
+Container_537,Container,explicit,14,7
+Container_568,Container,explicit,13,6
+Container_557,Container,explicit,14,7
+Container_551,Container,explicit,14,7
+Container_110,Container,explicit,14,7
+Container_564,Container,explicit,10,3
+Container_585,Container,explicit,11,7
+Container_612,Container,explicit,11,7
+Container_567,Container,explicit,14,7
+Container_615,Container,explicit,11,7
+Container_587,Container,explicit,13,7
+Container_595,Container,explicit,13,7
+Container_571,Container,explicit,8,2
+Container_590,Container,explicit,13,7
+Container_46,Container,explicit,14,7
+Container_578,Container,explicit,13,7
+Container_573,Container,explicit,8,2
+Container_584,Container,explicit,11,7
+Container_588,Container,explicit,7,3
+Container_576,Container,explicit,13,7
+Container_586,Container,explicit,13,7
+Container_625,Container,explicit,12,7
+Container_74,Container,explicit,14,7
+Container_592,Container,explicit,13,7
+Container_604,Container,explicit,11,7
+Container_599,Container,explicit,10,6
+Container_597,Container,explicit,11,7
+Container_607,Container,explicit,11,7
+Container_631,Container,explicit,2,1
+Container_580,Container,explicit,11,7
+Container_629,Container,explicit,10,7
+Container_600,Container,explicit,11,7
+Container_581,Container,explicit,11,7
+Container_575,Container,explicit,14,7
+Container_574,Container,explicit,14,7
+Container_589,Container,explicit,13,6
+Container_628,Container,explicit,11,7
+Container_596,Container,explicit,14,7
+Container_47,Container,explicit,14,7
+Container_610,Container,explicit,13,7
+Container_611,Container,explicit,8,2
+Container_601,Container,explicit,14,7
+Container_622,Container,explicit,11,7
+Container_89,Container,explicit,14,7
+Container_614,Container,explicit,7,3
+Container_621,Container,explicit,11,7
+Container_608,Container,explicit,12,5
+Container_616,Container,explicit,11,7
+Container_627,Container,explicit,10,7
+Container_618,Container,explicit,11,7
+Container_623,Container,explicit,13,7
+Container_75,Container,explicit,14,7
+Container_619,Container,explicit,6,2
+Container_59,Container,explicit,13,7
+Container_53,Container,explicit,12,5
+Container_62,Container,explicit,14,7
+Container_99,Container,explicit,14,7
+Container_4,Container,explicit,14,7
+Container_51,Container,explicit,10,3
+Container_60,Container,explicit,14,7
+Container_77,Container,explicit,14,7
+Container_57,Container,explicit,12,5
+Container_81,Container,explicit,14,7
+Container_72,Container,explicit,12,5
+Container_56,Container,explicit,14,7
+Container_48,Container,explicit,9,2
+Container_100,Container,explicit,14,7
+Container_63,Container,explicit,9,2
+Container_108,Container,explicit,14,7
+Container_97,Container,explicit,14,7
+Container_68,Container,explicit,13,7
+Container_69,Container,explicit,13,7
+Container_80,Container,explicit,10,3
+Container_127,Container,explicit,14,7
+Container_32,Container,explicit,14,7
+Container_66,Container,explicit,13,7
+Container_84,Container,explicit,14,7
+Container_65,Container,explicit,14,7
+Container_87,Container,explicit,14,7
+Container_70,Container,explicit,11,4
+Container_95,Container,explicit,14,7
+Customer Order_10,Customer Order,explicit,2,0
+Customer Order_100,Customer Order,explicit,2,0
+Customer Order_101,Customer Order,explicit,2,0
+Customer Order_102,Customer Order,explicit,2,0
+Customer Order_103,Customer Order,explicit,2,0
+Customer Order_104,Customer Order,explicit,2,0
+Customer Order_105,Customer Order,explicit,2,0
+Customer Order_106,Customer Order,explicit,2,0
+Customer Order_108,Customer Order,explicit,2,0
+Customer Order_109,Customer Order,explicit,2,0
+Customer Order_11,Customer Order,explicit,2,0
+Customer Order_110,Customer Order,explicit,2,0
+Customer Order_111,Customer Order,explicit,2,0
+Customer Order_113,Customer Order,explicit,2,0
+Customer Order_116,Customer Order,explicit,2,0
+Customer Order_117,Customer Order,explicit,2,0
+Customer Order_119,Customer Order,explicit,2,0
+Customer Order_12,Customer Order,explicit,2,0
+Customer Order_120,Customer Order,explicit,2,0
+Customer Order_121,Customer Order,explicit,2,0
+Customer Order_123,Customer Order,explicit,2,0
+Customer Order_125,Customer Order,explicit,2,0
+Customer Order_126,Customer Order,explicit,2,0
+Customer Order_127,Customer Order,explicit,2,0
+Customer Order_128,Customer Order,explicit,2,0
+Customer Order_129,Customer Order,explicit,2,0
+Customer Order_13,Customer Order,explicit,2,0
+Customer Order_131,Customer Order,explicit,2,0
+Customer Order_132,Customer Order,explicit,2,0
+Customer Order_133,Customer Order,explicit,2,0
+Customer Order_135,Customer Order,explicit,2,0
+Customer Order_136,Customer Order,explicit,2,0
+Customer Order_141,Customer Order,explicit,2,0
+Customer Order_142,Customer Order,explicit,2,0
+Customer Order_144,Customer Order,explicit,2,0
+Customer Order_146,Customer Order,explicit,2,0
+Customer Order_147,Customer Order,explicit,2,0
+Customer Order_148,Customer Order,explicit,2,0
+Customer Order_149,Customer Order,explicit,2,0
+Customer Order_15,Customer Order,explicit,2,0
+Customer Order_150,Customer Order,explicit,2,0
+Customer Order_154,Customer Order,explicit,2,0
+Customer Order_156,Customer Order,explicit,2,0
+Customer Order_158,Customer Order,explicit,2,0
+Customer Order_16,Customer Order,explicit,2,0
+Customer Order_161,Customer Order,explicit,2,0
+Customer Order_162,Customer Order,explicit,2,0
+Customer Order_163,Customer Order,explicit,2,0
+Customer Order_164,Customer Order,explicit,2,0
+Customer Order_166,Customer Order,explicit,2,0
+Customer Order_167,Customer Order,explicit,2,0
+Customer Order_168,Customer Order,explicit,2,0
+Customer Order_171,Customer Order,explicit,2,0
+Customer Order_174,Customer Order,explicit,2,0
+Customer Order_175,Customer Order,explicit,2,0
+Customer Order_176,Customer Order,explicit,2,0
+Customer Order_177,Customer Order,explicit,2,0
+Customer Order_180,Customer Order,explicit,2,0
+Customer Order_2,Customer Order,explicit,2,0
+Customer Order_21,Customer Order,explicit,2,0
+Customer Order_22,Customer Order,explicit,2,0
+Customer Order_23,Customer Order,explicit,2,0
+Customer Order_25,Customer Order,explicit,2,0
+Customer Order_26,Customer Order,explicit,2,0
+Customer Order_28,Customer Order,explicit,2,0
+Customer Order_3,Customer Order,explicit,2,0
+Customer Order_31,Customer Order,explicit,2,0
+Customer Order_33,Customer Order,explicit,2,0
+Customer Order_34,Customer Order,explicit,2,0
+Customer Order_35,Customer Order,explicit,2,0
+Customer Order_36,Customer Order,explicit,2,0
+Customer Order_37,Customer Order,explicit,2,0
+Customer Order_39,Customer Order,explicit,2,0
+Customer Order_4,Customer Order,explicit,2,0
+Customer Order_42,Customer Order,explicit,2,0
+Customer Order_43,Customer Order,explicit,2,0
+Customer Order_45,Customer Order,explicit,2,0
+Customer Order_46,Customer Order,explicit,2,0
+Customer Order_50,Customer Order,explicit,2,0
+Customer Order_51,Customer Order,explicit,2,0
+Customer Order_53,Customer Order,explicit,2,0
+Customer Order_55,Customer Order,explicit,2,0
+Customer Order_56,Customer Order,explicit,2,0
+Customer Order_57,Customer Order,explicit,2,0
+Customer Order_59,Customer Order,explicit,2,0
+Customer Order_6,Customer Order,explicit,2,0
+Customer Order_60,Customer Order,explicit,2,0
+Customer Order_61,Customer Order,explicit,2,0
+Customer Order_63,Customer Order,explicit,2,0
+Customer Order_65,Customer Order,explicit,2,0
+Customer Order_68,Customer Order,explicit,2,0
+Customer Order_7,Customer Order,explicit,2,0
+Customer Order_71,Customer Order,explicit,2,0
+Customer Order_72,Customer Order,explicit,2,0
+Customer Order_73,Customer Order,explicit,2,0
+Customer Order_74,Customer Order,explicit,2,0
+Customer Order_76,Customer Order,explicit,2,0
+Customer Order_77,Customer Order,explicit,2,0
+Customer Order_78,Customer Order,explicit,2,0
+Customer Order_80,Customer Order,explicit,2,0
+Customer Order_81,Customer Order,explicit,2,0
+Customer Order_84,Customer Order,explicit,2,0
+Customer Order_89,Customer Order,explicit,2,0
+Customer Order_90,Customer Order,explicit,2,0
+Customer Order_91,Customer Order,explicit,2,0
+Customer Order_93,Customer Order,explicit,2,0
+Customer Order_94,Customer Order,explicit,2,0
+Customer Order_95,Customer Order,explicit,2,0
+Customer Order_97,Customer Order,explicit,2,0
