@@ -1,0 +1,56 @@
+# Reference log: "ContainerLogistics_1.json"
+# Observed min/max relation-row counts, including zero-degree objects.
+# Generate before masking edges; these are not universal domain rules.
+# A zero min_outgoing disables missing-edge detection for that rule.
+# DVIDEO's missing-O2O detector currently does not check min_incoming.
+# Excluded missing targets: 27; blank qualifiers: 0; duplicate rows counted: 0.
+
+- source_type: Container
+  qualifier: CR contains HU
+  target_type: Handling Unit
+  min_outgoing: 1
+  max_outgoing: 6
+  min_incoming: 0
+  max_incoming: 1
+- source_type: Container
+  qualifier: CR for TD
+  target_type: Transport Document
+  min_outgoing: 1
+  max_outgoing: 1
+  min_incoming: 0
+  max_incoming: 5
+- source_type: Customer Order
+  qualifier: TD for CO
+  target_type: Transport Document
+  min_outgoing: 1
+  max_outgoing: 1
+  min_incoming: 0
+  max_incoming: 1
+- source_type: Transport Document
+  qualifier: Ersatz VH for TD
+  target_type: Vehicle
+  min_outgoing: 0
+  max_outgoing: 2
+  min_incoming: 0
+  max_incoming: 6
+- source_type: Transport Document
+  qualifier: High-Prio VH for TD
+  target_type: Vehicle
+  min_outgoing: 0
+  max_outgoing: 1
+  min_incoming: 0
+  max_incoming: 5
+- source_type: Transport Document
+  qualifier: Regular VH for TD
+  target_type: Vehicle
+  min_outgoing: 0
+  max_outgoing: 1
+  min_incoming: 0
+  max_incoming: 10
+- source_type: Truck
+  qualifier: TR loads CR
+  target_type: Container
+  min_outgoing: 323
+  max_outgoing: 337
+  min_incoming: 0
+  max_incoming: 1
