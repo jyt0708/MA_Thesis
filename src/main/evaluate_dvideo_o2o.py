@@ -1,8 +1,8 @@
 ﻿r"""Evaluate DVIDEO missing-O2O alerts and candidate edges against masked logs.
 
 Run from the repository root:
-    .\venv\Scripts\python.exe -X utf8 evaluate_dvideo_o2o.py --domain logistics
-    .\venv\Scripts\python.exe -X utf8 evaluate_dvideo_o2o.py --domain logistics --logs 1 2 --overwrite
+    .\venv\Scripts\python.exe -X utf8 src/main/evaluate_dvideo_o2o.py --domain logistics
+    .\venv\Scripts\python.exe -X utf8 src/main/evaluate_dvideo_o2o.py --domain logistics --logs 1 2 --overwrite
 
 Ground truth is original minus masked relationship rows. Candidate metrics use
 unique directed (source, qualifier, target) triples, not confirmed repairs.
@@ -269,7 +269,10 @@ def main(argv: list[str] | None = None) -> int:
             args.output_dir = LOGISTICS_DIR / f"results_dvideo_o2o{domain_suffix}"
 
     try:
-        from container_logistics_constraints.generate_o2o_constraints import discover_logs
+        if __package__:
+            from .container_logistics_constraints.generate_o2o_constraints import discover_logs
+        else:
+            from container_logistics_constraints.generate_o2o_constraints import discover_logs
         originals = discover_logs(args.original_dir)
         
         if args.logs:

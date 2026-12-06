@@ -2,7 +2,9 @@
 
 [generate_o2o_constraints.py](generate_o2o_constraints.py) generates one YAML file of object-to-object (O2O) cardinality constraints for each Container Logistics OCEL 2.0 log. The constraints describe the minimum and maximum relationship counts observed in that log.
 
-By default, these bounds are empirical: they describe the reference data rather than establishing universal business requirements. The optional `--domain logistics` mode applies minimum outgoing cardinality `1` for the `CR contains HU`, `CR for TD`, `TD for CO`, and `TR loads CR` qualifiers, overriding the observed minimum for those rules. Generate them from reference logs **before deleting or masking relationships**.
+The optional `--domain logistics` mode applies minimum outgoing cardinality `1` for the `CR contains HU`, `CR for TD`, `TD for CO`, and `TR loads CR` qualifiers, to prevent optional relationships and reduce the number of FNs detected by DVIDEO.
+
+Generate them from reference logs **before deleting or masking relationships**.
 
 ## How constraints are generated
 
@@ -11,7 +13,7 @@ By default, these bounds are empirical: they describe the reference data rather 
 3. **Group relationships.** Each distinct `(source_type, qualifier, target_type)` combination defines one rule. Direction and exact qualifier spelling are preserved. 
 4. **Count relationship rows.** Within each group, every usable relationship increments the source object's outgoing count and the target object's incoming count.
 5. **Compute bounds.** By default, the script takes the minimum and maximum counts across all objects of the relevant type. With `--domain logistics`, the outgoing minimum is instead fixed at `1` for the four logistics qualifiers described above.
-6. **Write YAML.** Rules are sorted by `(source_type, qualifier, target_type)` and written as a top-level YAML list compatible with DVIDEO's `load_cardinality_constraints`.
+6. **Write YAML.** Rules are sorted by `(source_type, qualifier, target_type)` and written as a YAML list compatible with DVIDEO's `load_cardinality_constraints`.
 
 Incoming counts describe the same directed relationships viewed from their targets; they do not represent reverse edges.
 
@@ -65,28 +67,28 @@ The generated rule is:
 
 The script requires Python 3.10 or newer and PyYAML. 
 
-Run these commands from the repository root. To process logs in that directory:
+Run these commands from the repository root. To process logs in `Logistics/` and write YAML files to `Logistics/container_logistics_constraints/`:
 
 ```powershell
-python container_logistics_constraints/generate_o2o_constraints.py
+python src/main/container_logistics_constraints/generate_o2o_constraints.py --input-dir Logistics
 ```
 
 To specify the input and output directories:
 
 ```powershell
-python container_logistics_constraints/generate_o2o_constraints.py --input-dir reference_logs --output-dir container_logistics_constraints
+python src/main/container_logistics_constraints/generate_o2o_constraints.py --input-dir reference_logs --output-dir Logistics/container_logistics_constraints
 ```
 
 To replace existing output files:
 
 ```powershell
-python container_logistics_constraints/generate_o2o_constraints.py --overwrite
+python src/main/container_logistics_constraints/generate_o2o_constraints.py --input-dir Logistics --overwrite
 ```
 
 To apply the logistics minimum outgoing cardinalities:
 
 ```powershell
-python container_logistics_constraints/generate_o2o_constraints.py --domain logistics
+python src/main/container_logistics_constraints/generate_o2o_constraints.py --input-dir Logistics --domain logistics
 ```
 
 | Option | Default | Behavior |

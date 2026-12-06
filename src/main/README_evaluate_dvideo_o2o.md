@@ -7,18 +7,18 @@
 From the repository root, with the required dependencies installed:
 
 ```powershell
-python -X utf8 evaluate_dvideo_o2o.py --overwrite
+python -X utf8 src/main/evaluate_dvideo_o2o.py --domain logistics --overwrite
 ```
 
-Use `--logs 1 2` to evaluate selected logs. 
+Use `--logs 1 2` to evaluate selected logs. Omit `--logs` to evaluate all matching originals, in numeric order.
 
-Use `--domain logistics` to read masked logs from `masked_o2o_relations_logistics/` (named `ContainerLogistics_<N>_masked.<ext>`) and write reports to `results_dvideo_o2o_logistics/`. The original-log, constraints, and DVIDEO directories are unchanged.
+Use `--domain logistics` to read masked logs from `Logistics/masked_o2o_relations_logistics/` (named `ContainerLogistics_<N>_masked.<ext>`) and write reports to `Logistics/results_dvideo_o2o_logistics/`. The original-log, constraints, and DVIDEO directories are unchanged.
 
 Default inputs:
 
-- Originals: `ContainerLogistics_<N>.json` or `.jsonocel` in the repository root.
-- Masked logs: `masked_o2o_relations/ContainerLogistics_<N>_masked.<same extension>`.
-- Constraints: `container_logistics_constraints/cardinality_constraints_ContainerLogistics_<N>.yaml`.
+- Originals: `ContainerLogistics_<N>.json` or `.jsonocel` in `Logistics/`.
+- Masked logs: `Logistics/masked_o2o_relations/ContainerLogistics_<N>_masked.<same extension>` (without `--domain`).
+- Constraints: `Logistics/container_logistics_constraints/cardinality_constraints_ContainerLogistics_<N>.yaml`.
 - Detector: the local DVIDEO missing-O2O detector in `coopis-dvideo/detection`.
 
 Use constraints generated from the originals. Dependencies are `pandas`, `PyYAML`, `pydantic>=2`, and `tqdm`. 

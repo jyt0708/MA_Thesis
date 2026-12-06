@@ -10,9 +10,9 @@ Unsupported candidates are not injected into the context, and predictions stay
 within each query's own DVIDEO candidate set.
 
 Examples (from the repository root):
-    python src/main/predict_o2o_new_grouped.py --domain logistics --prepare-only
-    python src/main/predict_o2o_new_grouped.py --domain logistics --log-ids 1
-    python src/main/predict_o2o_new_grouped.py --domain logistics --max-classes-per-group 32
+    python src/main/predict_o2o_grouped.py --domain logistics --prepare-only
+    python src/main/predict_o2o_grouped.py --domain logistics --log-ids 1
+    python src/main/predict_o2o_grouped.py --domain logistics --max-classes-per-group 32
 
 Prepare-only builds the same grouped contexts without loading a model. Results
 default to Logistics/results_o2o_new_grouped[_DOMAIN], with preparation-only
@@ -31,10 +31,10 @@ import sys
 import numpy as np
 
 if __package__:
-    from . import predict_o2o_new as base
+    from . import predict_o2o_with_dvideo as base
     from .model_api import create_model
 else:
-    import predict_o2o_new as base
+    import predict_o2o_with_dvideo as base
     from model_api import create_model
 
 
@@ -199,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--masked-dir", type=Path, default=base.LOGISTICS_DIR / "masked_o2o_relations")
     parser.add_argument("--tabular-dir", type=Path, default=base.LOGISTICS_DIR / "container_logistics_tabular_o2o_masked")
     parser.add_argument("--constraints-dir", type=Path,
-                        default=Path(__file__).resolve().parent / "container_logistics_constraints")
+                        default=base.LOGISTICS_DIR / "container_logistics_constraints")
     parser.add_argument("--original-dir", type=Path, default=base.LOGISTICS_DIR)
     parser.add_argument("--output-dir", type=Path, default=base.LOGISTICS_DIR / "results_o2o_new_grouped")
     parser.add_argument("--max-context-size", type=int, default=2048, help="Maximum observed rows per group.")

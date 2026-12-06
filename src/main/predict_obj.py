@@ -46,10 +46,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LOGISTICS_DIR = ROOT / "Logistics"
 MANUFACTURING_DIR = ROOT / "Manufacturing"
 
-# INPUT_DIR = Path("Manufacturing/manufact_tabular")
 INPUT_DIR = LOGISTICS_DIR / "container_logistics_tabular"
 OBJECT_PATTERNS = ("object_level.csv", "object_level_*.csv")
-# OUTPUT_DIR = Path("Manufacturing/results_missing_object_manufact")
 OUTPUT_DIR = LOGISTICS_DIR / "results_missing_object_logistics"
 
 MISSING_RATE = 0.10
@@ -72,7 +70,7 @@ TASK_TYPE_OVERRIDES: dict[str, str] = {}
 
 # Date regression targets and saved predictions use fractional days since this
 # fixed UTC reference. Their MAE and RMSE are therefore measured in days.
-DATE_REFERENCE = pd.Timestamp("1970-01-01", tz="UTC")
+DATE_REFERENCE = pd.Timestamp("2023-01-01", tz="UTC")
 
 MAX_SEQUENCE_VALUES = 100
 OBJECT_ID = "object_id"

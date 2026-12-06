@@ -9,9 +9,9 @@ Only explicit, directed, qualified O2O relations between existing objects are
 used. Duplicate relation rows are counted, matching DVIDEO's implementation.
 Existing output files are preserved unless --overwrite is supplied.
 
-Usage:
-    python generate_o2o_constraints.py
-    python generate_o2o_constraints.py --input-dir reference_logs --output-dir constraints
+Usage (from the repository root):
+    python src/main/container_logistics_constraints/generate_o2o_constraints.py --input-dir Logistics
+    python src/main/container_logistics_constraints/generate_o2o_constraints.py --input-dir reference_logs --output-dir constraints
 """
 
 from __future__ import annotations
