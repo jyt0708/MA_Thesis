@@ -1,0 +1,2 @@
+file,target,n_valid_rows,n_positive,n_negative,n_positive_object_types,positive_object_types,excluded_invalid_target_rows,reason
+object_level_2.csv,obj_attr__@@cumcount__exists,1431,0,1431,0,,0,positive class contains fewer than 2 object instances

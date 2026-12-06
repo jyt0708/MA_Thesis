@@ -1,0 +1,4 @@
+,Accuracy,Accuracy,Precision_macro,Precision_macro,Recall_macro,Recall_macro,F1_macro,F1_macro,Precision_weighted,Precision_weighted,Recall_weighted,Recall_weighted,F1_weighted,F1_weighted
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+target,,,,,,,,,,,,,,
+object_type,0.9995217599234816,,0.875,,0.9166666666666666,,0.8888888888888888,,0.9992826398852225,,0.9995217599234816,,0.9993623465646421,

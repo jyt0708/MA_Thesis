@@ -1,0 +1,4 @@
+file;target;seed;missing_rate;n_objects;n_masked;n_classes;Accuracy;Precision_macro;Recall_macro;F1_macro;Precision_weighted;Recall_weighted;F1_weighted
+object_level.csv;object_type;42;0.1;13913;1394;8;0.9992826398852224;0.8125;0.875;0.8333333333333333;0.9989239598278336;0.9992826398852224;0.999043519846963
+object_level.csv;object_type;43;0.1;13913;1394;8;1.0;1.0;1.0;1.0;1.0;1.0;1.0
+object_level.csv;object_type;44;0.1;13913;1394;8;0.9992826398852224;0.8125;0.875;0.8333333333333333;0.9989239598278336;0.9992826398852224;0.999043519846963

@@ -1,0 +1,78 @@
+object_file,e2o_file,seed,missing_rate,target,task_type,n_common_objects,n_maskable_objects,n_hidden_complete_objects,n_target_context,n_target_query,n_context_features,n_query_unseen_classes,query_unseen_class_rate,Accuracy,Precision_macro,Recall_macro,F1_macro,Precision_weighted,Recall_weighted,F1_weighted,Hits_at_3,Hits_at_5,RMSE,MAE,R2,MAPE_percent
+object_level_1.csv,e2o_level_1.csv,42,0.1,object_type,classification,13882,13882,1388,12494,1388,14,0,0.0,0.9992795389048992,0.8222222222222223,0.8333333333333334,0.8275862068965517,0.9986071085494717,0.9992795389048992,0.9989317301003676,0.9992795389048992,0.9992795389048992,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Amount of Containers__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Amount of Goods__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,0.9992795389048992,0.9996234939759037,0.9918032786885246,0.9956794446779038,0.999280081420784,0.9992795389048992,0.9992766974729915,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Amount of Handling Units__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Departure Date__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Status__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Weight__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Amount of Containers,classification,13882,13882,1388,529,65,14,0,0.0,0.8615384615384616,0.8916666666666666,0.8150000000000001,0.8353510436432637,0.8805128205128205,0.8615384615384616,0.8581696102758721,0.9846153846153847,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Amount of Goods,regression,13882,13882,1388,539,61,14,0,0.0,,,,,,,,,,333.176695490386,290.8371011702741,9.757747103766867e-06,41.53327900059913
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Amount of Handling Units,classification,13882,13882,1388,1800,199,14,0,0.0,0.9899497487437185,0.9666666666666667,0.997716894977169,0.9803320561941252,0.9919597989949749,0.9899497487437185,0.9904734399969195,0.9899497487437185,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Departure Date,regression,13882,13882,1388,113,14,14,0,0.0,,,,,,,,,,98.57162561598727,76.8418433779755,0.7079323391852415,0.3861500609593564
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Status,classification,13882,13882,1388,2314,264,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,42,0.1,obj_attr__Weight,regression,13882,13882,1388,1793,199,14,0,0.0,,,,,,,,,,47.36789444321516,38.79599627777559,0.9745809164809234,4.291822623362156
+object_level_1.csv,e2o_level_1.csv,43,0.1,object_type,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Amount of Containers__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Amount of Goods__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Amount of Handling Units__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,0.9985590778097982,0.9991617770326907,0.9949238578680203,0.9970295165045884,0.9985614934379462,0.9985590778097982,0.9985560064015548,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Departure Date__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Status__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Weight__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,0.9992795389048992,0.9995805369127517,0.9974619289340101,0.9985179158137742,0.9992801433185695,0.9992795389048992,0.9992787734545562,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Amount of Containers,classification,13882,13882,1388,538,56,14,0,0.0,0.8928571428571429,0.8304487179487179,0.9139926739926739,0.8521357416529831,0.9089686355311356,0.8928571428571429,0.8952652670263507,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Amount of Goods,regression,13882,13882,1388,534,66,14,0,0.0,,,,,,,,,,343.5393500861644,296.3429408217921,-0.1872451850951442,52.048744072515774
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Amount of Handling Units,classification,13882,13882,1388,1802,197,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Departure Date,regression,13882,13882,1388,117,10,14,0,0.0,,,,,,,,,,48.394129720965594,41.52356770833357,0.9003789275830684,0.2096668150518615
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Status,classification,13882,13882,1388,2326,252,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,43,0.1,obj_attr__Weight,regression,13882,13882,1388,1797,195,14,0,0.0,,,,,,,,,,53.00325019470565,43.22293012570112,0.9555203164841194,4.331184273557513
+object_level_1.csv,e2o_level_1.csv,44,0.1,object_type,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Amount of Containers__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Amount of Goods__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Amount of Handling Units__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Departure Date__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Status__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Weight__exists,classification,13882,13882,1388,12494,1388,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Amount of Containers,classification,13882,13882,1388,525,69,14,0,0.0,0.6811594202898551,0.6513888888888889,0.662493006993007,0.6501743626743627,0.6833735909822867,0.6811594202898551,0.6764400387588794,0.927536231884058,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Amount of Goods,regression,13882,13882,1388,543,57,14,0,0.0,,,,,,,,,,375.8034274613858,327.66247879831417,-0.06285506429476562,55.657620855254365
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Amount of Handling Units,classification,13882,13882,1388,1785,214,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Departure Date,regression,13882,13882,1388,117,10,14,0,0.0,,,,,,,,,,14.168724488041082,12.511067708332849,0.9887074748112351,0.06334565086635396
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Status,classification,13882,13882,1388,2295,283,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_1.csv,e2o_level_1.csv,44,0.1,obj_attr__Weight,regression,13882,13882,1388,1778,214,14,0,0.0,,,,,,,,,,47.48282311244151,37.86604751159098,0.9711297057817022,4.044527420371504
+object_level_2.csv,e2o_level_2.csv,42,0.1,object_type,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Amount of Containers__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Amount of Goods__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Amount of Handling Units__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Departure Date__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Status__exists,classification,1431,1431,143,1288,143,14,0,0.0,0.993006993006993,0.9848484848484849,0.9954954954954955,0.9900452488687783,0.9932189023098114,0.993006993006993,0.9930449640856882,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Weight__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Amount of Containers,classification,1431,1431,143,58,5,14,0,0.0,0.6,0.5,0.5,0.5,0.6,0.6,0.6,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Amount of Goods,regression,1431,1431,143,61,5,14,0,0.0,,,,,,,,,,308.7985105466725,279.5720947265625,-0.35065892515358943,33.711991217020774
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Amount of Handling Units,classification,1431,1431,143,177,28,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Departure Date,regression,1431,1431,143,10,2,14,0,0.0,,,,,,,,,,26.034749280658072,20.63248697916788,-12.83281979809645,0.10575843217803792
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Status,classification,1431,1431,143,221,32,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,42,0.1,obj_attr__Weight,regression,1431,1431,143,172,27,14,0,0.0,,,,,,,,,,39.3359669632482,31.967811867042823,0.9855890005970791,4.0991757469537795
+object_level_2.csv,e2o_level_2.csv,43,0.1,object_type,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Amount of Containers__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Amount of Goods__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Amount of Handling Units__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Departure Date__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Status__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Weight__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Amount of Containers,classification,1431,1431,143,59,4,14,0,0.0,0.75,0.5555555555555555,0.6666666666666666,0.6,0.5833333333333333,0.75,0.65,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Amount of Goods,regression,1431,1431,143,60,6,14,0,0.0,,,,,,,,,,374.2708121740316,308.04241943359375,-1.5598127261090022,24.71641026731614
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Amount of Handling Units,classification,1431,1431,143,184,21,14,0,0.0,0.9523809523809523,0.8,0.7,0.7333333333333333,1.0,0.9523809523809523,0.9682539682539681,0.9523809523809523,0.9523809523809523,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Departure Date,regression,1431,1431,143,10,2,14,0,0.0,,,,,,,,,,12.514436184600362,10.25618489583212,-5.264444520737394,0.05251515248008283
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Status,classification,1431,1431,143,229,24,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,43,0.1,obj_attr__Weight,regression,1431,1431,143,179,20,14,0,0.0,,,,,,,,,,64.55575058832379,57.267782592773436,0.7918255190558036,5.533140180763696
+object_level_2.csv,e2o_level_2.csv,44,0.1,object_type,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Amount of Containers__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Amount of Goods__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Amount of Handling Units__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Departure Date__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Status__exists,classification,1431,1431,143,1288,143,14,0,0.0,0.993006993006993,0.9736842105263157,0.996,0.9844784543579724,0.993375046006625,0.993006993006993,0.9930874509187763,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Weight__exists,classification,1431,1431,143,1288,143,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Amount of Containers,classification,1431,1431,143,56,7,14,0,0.0,0.7142857142857143,0.75,0.5833333333333333,0.625,1.0,0.7142857142857143,0.7857142857142857,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Amount of Goods,regression,1431,1431,143,61,5,14,0,0.0,,,,,,,,,,276.90991462823087,231.17427978515624,0.07615541181428787,27.32989384966798
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Amount of Handling Units,classification,1431,1431,143,192,13,14,0,0.0,0.9230769230769231,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Status,classification,1431,1431,143,235,18,14,0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,
+object_level_2.csv,e2o_level_2.csv,44,0.1,obj_attr__Weight,regression,1431,1431,143,187,12,14,0,0.0,,,,,,,,,,45.801379131937104,41.13080851236979,-0.16050077439797117,3.5324437759249436

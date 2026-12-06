@@ -1,0 +1,27 @@
+object_file;e2o_file;target;task_type;Accuracy;Precision_macro;Recall_macro;F1_macro;Precision_weighted;Recall_weighted;F1_weighted;Hits_at_3;Hits_at_5;RMSE;MAE;R2;MAPE_percent
+object_level_1.csv;e2o_level_1.csv;obj_attr__Amount of Containers;classification;0.8118516748951533;0.7911680911680912;0.7971618936618937;0.7792203826568699;0.8242850156754143;0.8118516748951533;0.8099583053537008;0.9707172054998142;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Amount of Containers__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Amount of Goods;regression;;;;;;;;;;350.83982434597874;304.9475069301268;-0.08336349721426868;49.74654797612309
+object_level_1.csv;e2o_level_1.csv;obj_attr__Amount of Goods__exists;classification;0.999759846301633;0.9998744979919678;0.9972677595628415;0.9985598148926346;0.9997600271402614;0.999759846301633;0.9997588991576638;1.0;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Amount of Handling Units;classification;0.9966499162479062;0.9888888888888889;0.9992389649923896;0.993444018731375;0.9973199329983249;0.9966499162479062;0.9968244799989732;0.9966499162479062;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Amount of Handling Units__exists;classification;0.9995196926032661;0.9997205923442302;0.9983079526226734;0.9990098388348628;0.9995204978126487;0.9995196926032661;0.9995186688005182;1.0;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Departure Date;regression;;;;;;;;;;53.711493274997984;43.625492931547306;0.8656729138598482;0.21972084229252395
+object_level_1.csv;e2o_level_1.csv;obj_attr__Departure Date__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Status;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Status__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;obj_attr__Weight;regression;;;;;;;;;;49.284655916787436;39.96165797168923;0.9670769795822484;4.222511439097058
+object_level_1.csv;e2o_level_1.csv;obj_attr__Weight__exists;classification;0.999759846301633;0.9998601789709172;0.9991539763113367;0.9995059719379248;0.9997600477728565;0.999759846301633;0.9997595911515188;1.0;1.0;;;;
+object_level_1.csv;e2o_level_1.csv;object_type;classification;0.999759846301633;0.9407407407407408;0.9444444444444445;0.9425287356321839;0.9995357028498238;0.999759846301633;0.9996439100334559;0.999759846301633;0.999759846301633;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Amount of Containers;classification;0.688095238095238;0.6018518518518517;0.5833333333333334;0.5750000000000001;0.7277777777777777;0.688095238095238;0.6785714285714285;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Amount of Containers__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Amount of Goods;regression;;;;;;;;;;319.99307911631166;272.9295979817708;-0.6114387464827679;28.586098444668295
+object_level_2.csv;e2o_level_2.csv;obj_attr__Amount of Goods__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Amount of Handling Units;classification;0.9584859584859585;0.7111111111111111;0.6777777777777777;0.6888888888888888;0.9743589743589745;0.9584859584859585;0.9637769637769638;0.9584859584859585;0.9584859584859585;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Amount of Handling Units__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Departure Date;regression;;;;;;;;;;19.274592732629216;15.4443359375;-9.048632159416922;0.07913679232906037
+object_level_2.csv;e2o_level_2.csv;obj_attr__Departure Date__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Status;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Status__exists;classification;0.9953379953379953;0.9861775651249335;0.9971651651651653;0.9915079010755835;0.9955313161054788;0.9953379953379953;0.9953774716681548;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;obj_attr__Weight;regression;;;;;;;;;;49.89769889450303;43.45546765739535;0.5389712484183038;4.388253234547473
+object_level_2.csv;e2o_level_2.csv;obj_attr__Weight__exists;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;
+object_level_2.csv;e2o_level_2.csv;object_type;classification;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;;;;

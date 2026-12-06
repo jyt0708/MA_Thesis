@@ -1,0 +1,7 @@
+file,target,task_type,seed,missing_rate,n_events,n_eligible,n_context,n_masked,RMSE,MAE,R2,MAPE_percent
+Logistics/container_logistics_tabular/event_level_1.csv,event_timestamp,regression,42,0.1,35413,35413,31872,3541,3081.0679228324384,2669.4842101258273,-0.006710163396471458,37.31619337289034
+Logistics/container_logistics_tabular/event_level_1.csv,event_timestamp,regression,43,0.1,35413,35413,31872,3541,3080.8204353043893,2673.6884584549243,0.009139189113827828,37.30851760042875
+Logistics/container_logistics_tabular/event_level_1.csv,event_timestamp,regression,44,0.1,35413,35413,31872,3541,3073.644978029385,2668.4910859299007,-0.0008838025444255493,37.63300336269865
+Logistics/container_logistics_tabular/event_level_2.csv,event_timestamp,regression,42,0.1,11173,11173,10056,1117,939.5454308168471,817.0803282602208,0.008966523929148318,16.702828716825955
+Logistics/container_logistics_tabular/event_level_2.csv,event_timestamp,regression,43,0.1,11173,11173,10056,1117,961.2626409125464,850.4567022281906,-0.0015249165712836188,17.152526007555448
+Logistics/container_logistics_tabular/event_level_2.csv,event_timestamp,regression,44,0.1,11173,11173,10056,1117,962.9155736678817,850.4084658808316,0.0034088495729241997,17.32578529808543

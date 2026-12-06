@@ -1,0 +1,67 @@
+target,metric,mean_across_files,std_across_files,n_files
+obj_attr__Amount of Containers__exists,accuracy,1.0,0.0,1
+obj_attr__Amount of Containers__exists,balanced_accuracy,1.0,0.0,1
+obj_attr__Amount of Containers__exists,precision,1.0,0.0,1
+obj_attr__Amount of Containers__exists,recall,1.0,0.0,1
+obj_attr__Amount of Containers__exists,specificity,1.0,0.0,1
+obj_attr__Amount of Containers__exists,f1,1.0,0.0,1
+obj_attr__Amount of Containers__exists,f1_macro,1.0,0.0,1
+obj_attr__Amount of Containers__exists,f1_weighted,1.0,0.0,1
+obj_attr__Amount of Containers__exists,mcc,1.0,0.0,1
+obj_attr__Amount of Containers__exists,roc_auc,1.0,0.0,1
+obj_attr__Amount of Containers__exists,average_precision,1.0,0.0,1
+obj_attr__Amount of Goods__exists,accuracy,1.0,0.0,1
+obj_attr__Amount of Goods__exists,balanced_accuracy,1.0,0.0,1
+obj_attr__Amount of Goods__exists,precision,1.0,0.0,1
+obj_attr__Amount of Goods__exists,recall,1.0,0.0,1
+obj_attr__Amount of Goods__exists,specificity,1.0,0.0,1
+obj_attr__Amount of Goods__exists,f1,1.0,0.0,1
+obj_attr__Amount of Goods__exists,f1_macro,1.0,0.0,1
+obj_attr__Amount of Goods__exists,f1_weighted,1.0,0.0,1
+obj_attr__Amount of Goods__exists,mcc,1.0,0.0,1
+obj_attr__Amount of Goods__exists,roc_auc,1.0,0.0,1
+obj_attr__Amount of Goods__exists,average_precision,0.9999999999999997,0.0,1
+obj_attr__Amount of Handling Units__exists,accuracy,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,balanced_accuracy,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,precision,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,recall,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,specificity,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,f1,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,f1_macro,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,f1_weighted,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,mcc,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,roc_auc,1.0,0.0,1
+obj_attr__Amount of Handling Units__exists,average_precision,1.0,0.0,1
+obj_attr__Departure Date__exists,accuracy,1.0,0.0,1
+obj_attr__Departure Date__exists,balanced_accuracy,1.0,0.0,1
+obj_attr__Departure Date__exists,precision,1.0,0.0,1
+obj_attr__Departure Date__exists,recall,1.0,0.0,1
+obj_attr__Departure Date__exists,specificity,1.0,0.0,1
+obj_attr__Departure Date__exists,f1,1.0,0.0,1
+obj_attr__Departure Date__exists,f1_macro,1.0,0.0,1
+obj_attr__Departure Date__exists,f1_weighted,1.0,0.0,1
+obj_attr__Departure Date__exists,mcc,1.0,0.0,1
+obj_attr__Departure Date__exists,roc_auc,1.0,0.0,1
+obj_attr__Departure Date__exists,average_precision,1.0,0.0,1
+obj_attr__Status__exists,accuracy,0.9976689976689976,0.0,1
+obj_attr__Status__exists,balanced_accuracy,0.9933333333333333,0.0,1
+obj_attr__Status__exists,precision,1.0,0.0,1
+obj_attr__Status__exists,recall,0.9866666666666667,0.0,1
+obj_attr__Status__exists,specificity,1.0,0.0,1
+obj_attr__Status__exists,f1,0.9931972789115647,0.0,1
+obj_attr__Status__exists,f1_macro,0.9958954045753323,0.0,1
+obj_attr__Status__exists,f1_weighted,0.9976501296573629,0.0,1
+obj_attr__Status__exists,mcc,0.991890140793688,0.0,1
+obj_attr__Status__exists,roc_auc,1.0,0.0,1
+obj_attr__Status__exists,average_precision,1.0000000000000002,0.0,1
+obj_attr__Weight__exists,accuracy,1.0,0.0,1
+obj_attr__Weight__exists,balanced_accuracy,1.0,0.0,1
+obj_attr__Weight__exists,precision,1.0,0.0,1
+obj_attr__Weight__exists,recall,1.0,0.0,1
+obj_attr__Weight__exists,specificity,1.0,0.0,1
+obj_attr__Weight__exists,f1,1.0,0.0,1
+obj_attr__Weight__exists,f1_macro,1.0,0.0,1
+obj_attr__Weight__exists,f1_weighted,1.0,0.0,1
+obj_attr__Weight__exists,mcc,1.0,0.0,1
+obj_attr__Weight__exists,roc_auc,1.0,0.0,1
+obj_attr__Weight__exists,average_precision,1.0000000000000002,0.0,1
